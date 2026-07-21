@@ -1,0 +1,150 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+
+    <!--
+        focus_license — one row per issued license key.
+        One license = one module on one domain (Phase 1).
+        The "plan" column is future-proofed now: only YEARLY is used today.
+    -->
+    <table name="focus_license" resource="default" engine="innodb" comment="Focus Licenses">
+        <column xsi:type="int"      name="license_id"     unsigned="true"  nullable="false" identity="true"  comment="License ID"/>
+        <column xsi:type="char"     name="license_key"    length="36"      nullable="false"                  comment="License Key (UUID v4)"/>
+        <column xsi:type="text"     name="secret"                          nullable="true"                   comment="Per-license HMAC secret (encrypted at rest)"/>
+        <column xsi:type="varchar"  name="licensee_name"  length="128"     nullable="false" default=""       comment="Licensee Name"/>
+        <column xsi:type="varchar"  name="licensee_email" length="128"     nullable="false" default=""       comment="Licensee Email"/>
+        <column xsi:type="varchar"  name="plan"           length="32"      nullable="false" default="YEARLY" comment="License plan: YEARLY|MONTHLY|LIFETIME|ENTERPRISE"/>
+        <column xsi:type="varchar"  name="status"         length="16"      nullable="false" default="active" comment="active|suspended|expired|archived"/>
+        <column xsi:type="datetime" name="expires_at"                      nullable="true"                   comment="Expiry Date (NULL = perpetual/LIFETIME)"/>
+        <column xsi:type="smallint" name="max_domains"    unsigned="true"  nullable="false" default="1"      comment="Max Production Domains"/>
+        <column xsi:type="int"      name="license_revision" unsigned="true" nullable="false" default="1"     comment="Bumped on every admin change; lets clients detect stale cache"/>
+        <column xsi:type="text"     name="notes"                           nullable="true"                   comment="Admin Notes"/>
+        <column xsi:type="timestamp" name="created_at"   on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+        <column xsi:type="timestamp" name="updated_at"   on_update="true"  nullable="false" default="CURRENT_TIMESTAMP" comment="Updated At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="license_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="FOCUS_LICENSE_LICENSE_KEY">
+            <column name="license_key"/>
+        </constraint>
+
+        <!-- Expiry sweep: WHERE status = 'active' AND expires_at < NOW() -->
+        <index referenceId="FOCUS_LICENSE_STATUS_EXPIRES_AT" indexType="btree">
+            <column name="status"/>
+            <column name="expires_at"/>
+        </index>
+        <index referenceId="FOCUS_LICENSE_LICENSEE_EMAIL" indexType="btree">
+            <column name="licensee_email"/>
+        </index>
+    </table>
+
+    <!--
+        focus_license_module — one-to-many relationship of allowed modules for a license.
+    -->
+    <table name="focus_license_module" resource="default" engine="innodb" comment="Modules allowed for a license">
+        <column xsi:type="int"      name="id"             unsigned="true"  nullable="false" identity="true"  comment="ID"/>
+        <column xsi:type="int"      name="license_id"     unsigned="true"  nullable="false"                  comment="License ID"/>
+        <column xsi:type="varchar"  name="module_name"    length="128"     nullable="false"                  comment="Magento module name e.g. Focus_KSystem"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FOCUS_LICENSE_MODULE_LICENSE_ID_FOCUS_LICENSE_LICENSE_ID"
+                    table="focus_license_module" column="license_id"
+                    referenceTable="focus_license" referenceColumn="license_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="FOCUS_LICENSE_MODULE_LICENSE_ID_MODULE_NAME">
+            <column name="license_id"/>
+            <column name="module_name"/>
+        </constraint>
+    </table>
+
+    <!--
+        focus_license_domain — domains registered to a license.
+        local/staging domains never count toward max_domains.
+    -->
+    <table name="focus_license_domain" resource="default" engine="innodb" comment="Domains registered to a license">
+        <column xsi:type="int"      name="domain_id"          unsigned="true"  nullable="false" identity="true"    comment="Domain ID"/>
+        <column xsi:type="int"      name="license_id"          unsigned="true"  nullable="false"                   comment="License ID"/>
+        <column xsi:type="varchar"  name="domain_raw"          length="255"     nullable="false" default=""        comment="Domain as submitted"/>
+        <column xsi:type="varchar"  name="domain_normalized"   length="255"     nullable="false"                   comment="Normalized domain (lowercase, no scheme/port/www)"/>
+        <column xsi:type="varchar"  name="domain_type"         length="16"      nullable="false" default="production" comment="production|staging|local|ip"/>
+        <column xsi:type="varchar"  name="status"              length="16"      nullable="false" default="active"  comment="active|revoked"/>
+        <column xsi:type="varchar"  name="first_ip"            length="45"      nullable="true"                    comment="IP address of activating request"/>
+        <column xsi:type="timestamp" name="activated_at"       on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Activated At"/>
+        <column xsi:type="datetime" name="revoked_at"                           nullable="true"                    comment="Revoked At"/>
+        <column xsi:type="datetime" name="last_validated_at"                    nullable="true"                    comment="Last successful validation timestamp"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="domain_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FOCUS_LICENSE_DOMAIN_LICENSE_ID_FOCUS_LICENSE_LICENSE_ID"
+                    table="focus_license_domain" column="license_id"
+                    referenceTable="focus_license" referenceColumn="license_id" onDelete="CASCADE"/>
+        <constraint xsi:type="unique" referenceId="FOCUS_LICENSE_DOMAIN_LICENSE_ID_DOMAIN_NORMALIZED">
+            <column name="license_id"/>
+            <column name="domain_normalized"/>
+        </constraint>
+        <!-- Cross-license abuse query: how many licenses share this domain? -->
+        <index referenceId="FOCUS_LICENSE_DOMAIN_DOMAIN_NORMALIZED" indexType="btree">
+            <column name="domain_normalized"/>
+        </index>
+    </table>
+
+    <!--
+        focus_license_status_history — append-only audit of every status transition.
+        Never hard-delete. Useful for support, audits, and renewal forensics.
+    -->
+    <table name="focus_license_status_history" resource="default" engine="innodb" comment="License status transition audit">
+        <column xsi:type="bigint"   name="history_id"    unsigned="true"  nullable="false" identity="true"   comment="History ID"/>
+        <column xsi:type="int"      name="license_id"    unsigned="true"  nullable="false"                   comment="License ID"/>
+        <column xsi:type="varchar"  name="from_status"   length="16"      nullable="false"                   comment="Previous Status"/>
+        <column xsi:type="varchar"  name="to_status"     length="16"      nullable="false"                   comment="New Status"/>
+        <column xsi:type="varchar"  name="actor"         length="64"      nullable="false" default="system"  comment="Admin username / cron / api"/>
+        <column xsi:type="text"     name="reason"                         nullable="true"                    comment="Human-readable reason for transition"/>
+        <column xsi:type="timestamp" name="created_at"   on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="history_id"/>
+        </constraint>
+        <constraint xsi:type="foreign" referenceId="FOCUS_LICENSE_STATUS_HISTORY_LICENSE_ID_FOCUS_LICENSE_LICENSE_ID"
+                    table="focus_license_status_history" column="license_id"
+                    referenceTable="focus_license" referenceColumn="license_id" onDelete="CASCADE"/>
+        <index referenceId="FOCUS_LICENSE_STATUS_HISTORY_LICENSE_ID_CREATED_AT" indexType="btree">
+            <column name="license_id"/>
+            <column name="created_at"/>
+        </index>
+    </table>
+
+    <!--
+        focus_validation_log — every inbound API call logged.
+        Retention: 6 months (purged by weekly cron).
+        No FK on license_id by design — unknown keys get logged too.
+    -->
+    <table name="focus_validation_log" resource="default" engine="innodb" comment="License API request log">
+        <column xsi:type="bigint"   name="log_id"              unsigned="true"  nullable="false" identity="true" comment="Log ID"/>
+        <column xsi:type="varchar"  name="license_key_prefix"  length="8"       nullable="false" default=""     comment="First 8 chars of submitted key (analysable for unknown keys)"/>
+        <column xsi:type="int"      name="license_id"          unsigned="true"  nullable="true"                 comment="License ID if key matched (no FK by design)"/>
+        <column xsi:type="varchar"  name="module_name"         length="128"     nullable="false" default=""     comment="Module name from request"/>
+        <column xsi:type="text"     name="requested_modules"                    nullable="true"                 comment="Installed Focus modules reported by the client"/>
+        <column xsi:type="text"     name="allowed_modules"                      nullable="true"                 comment="Modules the server granted (source of truth)"/>
+        <column xsi:type="int"      name="client_revision"     unsigned="true"  nullable="true"                 comment="license_revision the client held when it called"/>
+        <column xsi:type="varchar"  name="domain_normalized"   length="255"     nullable="false" default=""     comment="Normalized domain from request"/>
+        <column xsi:type="varchar"  name="action"              length="16"      nullable="false"                comment="activate|validate|deactivate|renew"/>
+        <column xsi:type="varchar"  name="result_code"         length="10"      nullable="false"                comment="OK or BL-xxxx error code"/>
+        <column xsi:type="varchar"  name="ip"                  length="45"      nullable="true"                 comment="Client IP address"/>
+        <column xsi:type="timestamp" name="created_at"         on_update="false" nullable="false" default="CURRENT_TIMESTAMP" comment="Created At"/>
+
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="log_id"/>
+        </constraint>
+        <index referenceId="FOCUS_VALIDATION_LOG_LICENSE_ID_CREATED_AT" indexType="btree">
+            <column name="license_id"/>
+            <column name="created_at"/>
+        </index>
+        <index referenceId="FOCUS_VALIDATION_LOG_CREATED_AT" indexType="btree">
+            <column name="created_at"/>
+        </index>
+    </table>
+
+</schema>

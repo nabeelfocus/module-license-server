@@ -1,0 +1,21 @@
+{
+    "name": "focus/module-license-server",
+    "description": "Focus internal license server: license keys, domains, validation API",
+    "type": "magento2-module",
+    "license": "proprietary",
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-ui": "*",
+        "magento/module-webapi": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Focus\\LicenseServer\\": ""
+        }
+    }
+}

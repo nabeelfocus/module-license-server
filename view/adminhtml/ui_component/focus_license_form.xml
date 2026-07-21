@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">focus_license_form.focus_license_form_data_source</item>
+        </item>
+        <item name="label" xsi:type="string" translate="true">License Information</item>
+        <item name="template" xsi:type="string">templates/form/collapsible</item>
+    </argument>
+
+    <settings>
+        <buttons>
+            <button name="back">
+                <url path="*/*/index"/>
+                <class>back</class>
+                <label translate="true">Back</label>
+            </button>
+            <button name="rotate_secret">
+                <url path="*/*/rotatesecret">
+                    <param name="license_id">*</param>
+                </url>
+                <class>secondary</class>
+                <label translate="true">Rotate Secret</label>
+            </button>
+            <button name="save">
+                <url path="*/*/save"/>
+                <class>save primary</class>
+                <label translate="true">Save License</label>
+            </button>
+        </buttons>
+        <namespace>focus_license_form</namespace>
+        <dataScope>data</dataScope>
+        <deps>
+            <dep>focus_license_form.focus_license_form_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="focus_license_form_data_source">
+        <argument name="data" xsi:type="array">
+            <item name="js_config" xsi:type="array">
+                <item name="component" xsi:type="string">Magento_Ui/js/form/provider</item>
+            </item>
+        </argument>
+        <settings>
+            <submitUrl path="*/*/save"/>
+        </settings>
+        <aclResource>Focus_LicenseServer::licenses_manage</aclResource>
+        <dataProvider class="Focus\LicenseServer\Ui\DataProvider\LicenseDataProvider"
+                      name="focus_license_form_data_source">
+            <settings>
+                <requestFieldName>license_id</requestFieldName>
+                <primaryFieldName>license_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <!-- License Details fieldset -->
+    <fieldset name="license_details">
+        <settings>
+            <collapsible>false</collapsible>
+            <label translate="true">License Details</label>
+        </settings>
+
+        <!-- Read-only fields (visible on edit) -->
+        <field name="license_id" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">License ID</label>
+                <visible>false</visible>
+            </settings>
+        </field>
+
+        <field name="license_key" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">License Key</label>
+                <notice translate="true">Auto-generated on create. Cannot be changed.</notice>
+                <disabled>true</disabled>
+            </settings>
+        </field>
+
+        <!-- Allowed Modules -->
+        <field name="allowed_modules" formElement="multiselect">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Allowed Modules</label>
+                <notice translate="true">Select the commercial modules this license covers. At least one module is required (here or below).</notice>
+            </settings>
+            <formElements>
+                <multiselect>
+                    <settings>
+                        <options class="Focus\LicenseServer\Model\Config\Source\Modules"/>
+                    </settings>
+                </multiselect>
+            </formElements>
+        </field>
+
+        <!-- Module names not installed on this license server (e.g. brand-new modules) -->
+        <field name="custom_modules" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Additional Module Names</label>
+                <notice translate="true">One per line, e.g. Focus_NewModule — for commercial modules not listed above (not installed on this license server). They become selectable options after saving.</notice>
+            </settings>
+        </field>
+
+        <!-- Plan -->
+        <field name="plan" formElement="select">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Plan</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+            <formElements>
+                <select>
+                    <settings>
+                        <options class="Focus\LicenseServer\Model\Config\Source\Plan"/>
+                    </settings>
+                </select>
+            </formElements>
+        </field>
+
+        <!-- Expiry -->
+        <field name="expires_at" formElement="date">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Expires At</label>
+                <notice translate="true">Leave blank for a perpetual (LIFETIME) license.</notice>
+            </settings>
+        </field>
+
+        <!-- Max domains -->
+        <field name="max_domains" formElement="input">
+            <settings>
+                <dataType>number</dataType>
+                <label translate="true">Max Production Domains</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="validate-number" xsi:type="boolean">true</rule>
+                    <rule name="validate-greater-than-zero" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+    </fieldset>
+
+    <!-- Licensee fieldset -->
+    <fieldset name="licensee_details">
+        <settings>
+            <collapsible>true</collapsible>
+            <opened>true</opened>
+            <label translate="true">Licensee</label>
+        </settings>
+
+        <field name="licensee_name" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Name</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+
+        <field name="licensee_email" formElement="input">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Email</label>
+                <validation>
+                    <rule name="required-entry" xsi:type="boolean">true</rule>
+                    <rule name="validate-email" xsi:type="boolean">true</rule>
+                </validation>
+            </settings>
+        </field>
+    </fieldset>
+
+    <!-- Notes fieldset -->
+    <fieldset name="notes_fieldset">
+        <settings>
+            <collapsible>true</collapsible>
+            <opened>false</opened>
+            <label translate="true">Admin Notes</label>
+        </settings>
+
+        <field name="notes" formElement="textarea">
+            <settings>
+                <dataType>text</dataType>
+                <label translate="true">Notes</label>
+            </settings>
+        </field>
+    </fieldset>
+
+</form>

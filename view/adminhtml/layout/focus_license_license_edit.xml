@@ -1,0 +1,21 @@
+<?xml version="1.0"?>
+<page xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:noNamespaceSchemaLocation="urn:magento:framework:View/Layout/etc/page_configuration.xsd">
+    <update handle="styles"/>
+    <head>
+        <css src="Focus_LicenseServer::css/result-codes.css"/>
+    </head>
+    <body>
+        <referenceContainer name="content">
+            <uiComponent name="focus_license_form"/>
+            <block class="Magento\Backend\Block\Template"
+                   name="focus_license_details"
+                   template="Focus_LicenseServer::license/details.phtml"
+                   after="focus_license_form">
+                <arguments>
+                    <argument name="view_model" xsi:type="object">Focus\LicenseServer\ViewModel\LicenseDetails</argument>
+                </arguments>
+            </block>
+        </referenceContainer>
+    </body>
+</page>

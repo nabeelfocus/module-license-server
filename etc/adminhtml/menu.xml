@@ -1,0 +1,28 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Backend:etc/menu.xsd">
+    <menu>
+        <add id="Focus_LicenseServer::licensing"
+             title="Focus Licensing"
+             module="Focus_LicenseServer"
+             sortOrder="80"
+             resource="Focus_LicenseServer::licensing"
+             parent="Magento_Backend::system"/>
+
+        <add id="Focus_LicenseServer::licenses"
+             title="Licenses"
+             module="Focus_LicenseServer"
+             sortOrder="10"
+             resource="Focus_LicenseServer::licenses"
+             parent="Focus_LicenseServer::licensing"
+             action="focus_license/license/index"/>
+
+        <add id="Focus_LicenseServer::logs"
+             title="Validation Logs"
+             module="Focus_LicenseServer"
+             sortOrder="20"
+             resource="Focus_LicenseServer::logs"
+             parent="Focus_LicenseServer::licensing"
+             action="focus_license/log/index"/>
+    </menu>
+</config>

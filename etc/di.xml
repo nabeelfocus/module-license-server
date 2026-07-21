@@ -1,0 +1,111 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+
+    <!-- ===== Service contract preferences ===== -->
+    <preference for="Focus\LicenseServer\Api\Data\LicenseInterface"
+                type="Focus\LicenseServer\Model\License"/>
+
+    <preference for="Focus\LicenseServer\Api\Data\LicenseSearchResultsInterface"
+                type="Focus\LicenseServer\Model\LicenseSearchResults"/>
+
+    <preference for="Focus\LicenseServer\Api\Data\ValidationResultInterface"
+                type="Focus\LicenseServer\Model\ValidationResult"/>
+
+    <preference for="Focus\LicenseServer\Api\Data\DomainInfoInterface"
+                type="Focus\LicenseServer\Model\DomainInfo"/>
+
+    <preference for="Focus\LicenseServer\Api\LicenseRepositoryInterface"
+                type="Focus\LicenseServer\Repository\LicenseRepository"/>
+
+    <preference for="Focus\LicenseServer\Api\LicenseManagementInterface"
+                type="Focus\LicenseServer\Service\LicenseManagementService"/>
+
+    <preference for="Focus\LicenseServer\Api\LicenseStateManagerInterface"
+                type="Focus\LicenseServer\Service\LicenseStateManager"/>
+
+    <preference for="Focus\LicenseServer\Api\LicenseValidationInterface"
+                type="Focus\LicenseServer\Service\LicenseValidationService"/>
+
+
+
+
+    <!-- ===== LicenseValidationService: inject factories ===== -->
+    <type name="Focus\LicenseServer\Service\LicenseValidationService">
+        <arguments>
+            <argument name="resultFactory" xsi:type="object">Focus\LicenseServer\Model\ValidationResultFactory</argument>
+        </arguments>
+    </type>
+
+    <!-- ===== CLI: signing key pair generation ===== -->
+    <type name="Magento\Framework\Console\CommandList">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="focus_license_generate_keys" xsi:type="object">Focus\LicenseServer\Console\Command\GenerateKeysCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Proxy the key manager so constructing the CLI command list stays cheap -->
+    <type name="Focus\LicenseServer\Console\Command\GenerateKeysCommand">
+        <arguments>
+            <argument name="keyPairManager" xsi:type="object">Focus\LicenseServer\Service\KeyPairManager\Proxy</argument>
+        </arguments>
+    </type>
+
+    <!-- ===== Collection processors for repository getList ===== -->
+    <type name="Focus\LicenseServer\Repository\LicenseRepository">
+        <arguments>
+            <argument name="collectionProcessor" xsi:type="object">Magento\Framework\Api\SearchCriteria\CollectionProcessor</argument>
+        </arguments>
+    </type>
+
+    <!-- ===== UI data providers ===== -->
+    <type name="Focus\LicenseServer\Ui\DataProvider\LicenseDataProvider">
+        <arguments>
+            <argument name="collectionFactory" xsi:type="object">Focus\LicenseServer\Model\ResourceModel\License\CollectionFactory</argument>
+        </arguments>
+    </type>
+
+    <!-- ===== Grid data sources ===== -->
+    <type name="Magento\Framework\View\Element\UiComponent\DataProvider\CollectionFactory">
+        <arguments>
+            <argument name="collections" xsi:type="array">
+                <item name="focus_license_listing_data_source" xsi:type="string">Focus\LicenseServer\Model\ResourceModel\License\GridCollection</item>
+                <item name="focus_validation_log_listing_data_source" xsi:type="string">Focus\LicenseServer\Model\ResourceModel\ValidationLog\GridCollection</item>
+            </argument>
+        </arguments>
+    </type>
+
+    <type name="Focus\LicenseServer\Model\ResourceModel\License\GridCollection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">focus_license</argument>
+            <argument name="resourceModel" xsi:type="string">Focus\LicenseServer\Model\ResourceModel\License</argument>
+            <argument name="identifierName" xsi:type="string">license_id</argument>
+        </arguments>
+    </type>
+
+    <type name="Focus\LicenseServer\Model\ResourceModel\ValidationLog\GridCollection">
+        <arguments>
+            <argument name="mainTable" xsi:type="string">focus_validation_log</argument>
+            <argument name="resourceModel" xsi:type="string">Focus\LicenseServer\Model\ResourceModel\ValidationLog</argument>
+            <argument name="identifierName" xsi:type="string">log_id</argument>
+        </arguments>
+    </type>
+
+    <!-- ===== Custom logger: var/log/focus_license_server.log ===== -->
+    <type name="Focus\LicenseServer\Logger\Handler">
+        <arguments>
+            <argument name="filesystem" xsi:type="object">Magento\Framework\Filesystem\Driver\File</argument>
+        </arguments>
+    </type>
+    <type name="Focus\LicenseServer\Logger\Logger">
+        <arguments>
+            <argument name="name" xsi:type="string">FocusLicenseServer</argument>
+            <argument name="handlers" xsi:type="array">
+                <item name="system" xsi:type="object">Focus\LicenseServer\Logger\Handler</item>
+            </argument>
+        </arguments>
+    </type>
+
+
+</config>

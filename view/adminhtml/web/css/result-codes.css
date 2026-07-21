@@ -1,0 +1,32 @@
+/**
+ * Colour-coded result-code badges — validation log grid and license edit page.
+ * Hover the badge to see the full explanation (native title tooltip).
+ */
+.focus-result-badge {
+    display: inline-block;
+    padding: 2px 9px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    cursor: help;
+}
+.focus-result-badge--ok { background: #e8f1d9; color: #4c6b14; }
+.focus-result-badge--warning { background: #fdf0d5; color: #8a5200; }
+.focus-result-badge--critical { background: #fbe9e9; color: #a51818; }
+
+/* Result code reference table (validation log grid page) */
+.focus-result-reference {
+    margin: 0 0 20px; border: 1px dashed #c9c2ba; border-radius: 4px;
+    background: #faf9f8; padding: 0 16px;
+}
+.focus-result-reference summary { cursor: pointer; padding: 12px 4px; font-size: 1.3rem; color: #514943; font-weight: 600; }
+.focus-result-reference table { width: 100%; border-collapse: collapse; font-size: 1.3rem; margin-bottom: 14px; }
+.focus-result-reference th {
+    text-align: left; color: #757069; font-weight: 600; font-size: 1.15rem;
+    text-transform: uppercase; letter-spacing: 0.04em; padding: 0.8rem 1rem;
+    border-bottom: 1px solid #e3e3e3;
+}
+.focus-result-reference td { padding: 0.8rem 1rem; border-bottom: 1px solid #f0efee; vertical-align: top; }
+.focus-result-reference code { font-family: 'Courier New', Courier, monospace; }

@@ -1,0 +1,43 @@
+<?php
+/**
+ * Result Code Reference — every code the validation API can return, with
+ * its meaning. Collapsed by default so it doesn't push the grid down.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \Focus\LicenseServer\ViewModel\ResultCodeReference $viewModel */
+$viewModel = $block->getData('view_model');
+$severityLabel = [
+    'ok'       => __('OK'),
+    'warning'  => __('Warning'),
+    'critical' => __('Critical'),
+];
+?>
+<details class="focus-result-reference">
+    <summary><?= $escaper->escapeHtml(__('Result Code Reference — what each code means')) ?></summary>
+    <table>
+        <thead>
+            <tr>
+                <th><?= $escaper->escapeHtml(__('Code')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Label')) ?></th>
+                <th><?= $escaper->escapeHtml(__('Severity')) ?></th>
+                <th><?= $escaper->escapeHtml(__('What it means')) ?></th>
+            </tr>
+        </thead>
+        <tbody>
+            <?php foreach ($viewModel->getAll() as $code => $info): ?>
+                <tr>
+                    <td><code><?= $escaper->escapeHtml($code) ?></code></td>
+                    <td><?= $escaper->escapeHtml($info['label']) ?></td>
+                    <td>
+                        <span class="focus-result-badge focus-result-badge--<?= $escaper->escapeHtmlAttr($info['severity']) ?>">
+                            <?= $escaper->escapeHtml($severityLabel[$info['severity']] ?? $info['severity']) ?>
+                        </span>
+                    </td>
+                    <td><?= $escaper->escapeHtml($info['description']) ?></td>
+                </tr>
+            <?php endforeach; ?>
+        </tbody>
+    </table>
+</details>

@@ -1,0 +1,124 @@
+<?php
+/**
+ * Read-only "License Status" panel rendered below the license edit form.
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ */
+/** @var \Focus\LicenseServer\ViewModel\LicenseDetails $viewModel */
+$viewModel = $block->getData('view_model');
+$license = $viewModel->getLicense();
+?>
+<?php if ($license !== null): ?>
+<div class="admin__fieldset-wrapper" style="margin-top: 30px;">
+    <div class="admin__fieldset-wrapper-title">
+        <strong class="title"><?= $escaper->escapeHtml(__('License Status')) ?></strong>
+    </div>
+
+    <table class="admin__table-secondary" style="max-width: 640px; margin-bottom: 25px;">
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+            <td><strong><?= $escaper->escapeHtml(strtoupper($license->getStatus())) ?></strong></td>
+        </tr>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Revision')) ?></th>
+            <td>
+                <?= (int) $license->getLicenseRevision() ?>
+                <span class="admin__field-note" style="display:inline;">
+                    <?= $escaper->escapeHtml(__('(bumped on every save; clients pick the change up on their next validation)')) ?>
+                </span>
+            </td>
+        </tr>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Allowed Modules')) ?></th>
+            <td><?= $escaper->escapeHtml(implode(', ', $license->getAllowedModules()) ?: '—') ?></td>
+        </tr>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Last Updated')) ?></th>
+            <td><?= $escaper->escapeHtml((string) $license->getUpdatedAt()) ?></td>
+        </tr>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Last Successful Validation')) ?></th>
+            <td><?= $escaper->escapeHtml($viewModel->getLastSuccessfulValidation() ?? __('Never')->render()) ?></td>
+        </tr>
+        <tr>
+            <th><?= $escaper->escapeHtml(__('Signing Key Version')) ?></th>
+            <td><?= $escaper->escapeHtml($viewModel->getSigningKeyId() ?: __('Not generated')->render()) ?></td>
+        </tr>
+    </table>
+
+    <div class="admin__fieldset-wrapper-title">
+        <strong class="title"><?= $escaper->escapeHtml(__('Registered Domains')) ?></strong>
+    </div>
+    <?php $domains = $viewModel->getDomains(); ?>
+    <?php if (empty($domains)): ?>
+        <p><?= $escaper->escapeHtml(__('No domain has activated this license yet.')) ?></p>
+    <?php else: ?>
+        <table class="admin__table-secondary" style="margin-bottom: 25px;">
+            <thead>
+                <tr>
+                    <th><?= $escaper->escapeHtml(__('Domain')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Type')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Status')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Activated At')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Last Validated')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('First IP')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($domains as $domain): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($domain['domain_normalized']) ?></td>
+                        <td><?= $escaper->escapeHtml($domain['domain_type']) ?></td>
+                        <td><?= $escaper->escapeHtml($domain['status']) ?></td>
+                        <td><?= $escaper->escapeHtml($domain['activated_at']) ?></td>
+                        <td><?= $escaper->escapeHtml($domain['last_validated_at'] ?? '—') ?></td>
+                        <td><?= $escaper->escapeHtml($domain['first_ip'] ?? '—') ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+
+    <div class="admin__fieldset-wrapper-title">
+        <strong class="title"><?= $escaper->escapeHtml(__('Recent Validation Activity')) ?></strong>
+    </div>
+    <?php $logs = $viewModel->getRecentValidations(); ?>
+    <?php if (empty($logs)): ?>
+        <p><?= $escaper->escapeHtml(__('No validation requests logged for this license.')) ?></p>
+    <?php else: ?>
+        <table class="admin__table-secondary">
+            <thead>
+                <tr>
+                    <th><?= $escaper->escapeHtml(__('When')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Action')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Result')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Domain')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Allowed Modules')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('Client Rev.')) ?></th>
+                    <th><?= $escaper->escapeHtml(__('IP')) ?></th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($logs as $log): ?>
+                    <tr>
+                        <td><?= $escaper->escapeHtml($log['created_at']) ?></td>
+                        <td><?= $escaper->escapeHtml($log['action']) ?></td>
+                        <td>
+                            <?php $resultCode = (string) $log['result_code']; $registry = $viewModel->getResultCodeRegistry(); ?>
+                            <span class="focus-result-badge focus-result-badge--<?= $escaper->escapeHtmlAttr($registry->getSeverity($resultCode)) ?>"
+                                  title="<?= $escaper->escapeHtmlAttr($registry->getDescription($resultCode)) ?>">
+                                <?= $escaper->escapeHtml($registry->getOptionLabel($resultCode)) ?>
+                            </span>
+                        </td>
+                        <td><?= $escaper->escapeHtml($log['domain_normalized']) ?></td>
+                        <td><?= $escaper->escapeHtml($log['allowed_modules'] ?? '—') ?></td>
+                        <td><?= $escaper->escapeHtml($log['client_revision'] ?? '—') ?></td>
+                        <td><?= $escaper->escapeHtml($log['ip'] ?? '—') ?></td>
+                    </tr>
+                <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>
+<?php endif; ?>

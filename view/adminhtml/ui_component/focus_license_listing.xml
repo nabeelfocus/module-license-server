@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<listing xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Ui:etc/ui_configuration.xsd">
+
+    <argument name="data" xsi:type="array">
+        <item name="js_config" xsi:type="array">
+            <item name="provider" xsi:type="string">focus_license_listing.focus_license_listing_data_source</item>
+        </item>
+    </argument>
+
+    <settings>
+        <buttons>
+            <button name="add">
+                <url path="*/*/edit"/>
+                <class>primary</class>
+                <label translate="true">New License</label>
+            </button>
+        </buttons>
+        <spinner>focus_license_columns</spinner>
+        <deps>
+            <dep>focus_license_listing.focus_license_listing_data_source</dep>
+        </deps>
+    </settings>
+
+    <dataSource name="focus_license_listing_data_source" component="Magento_Ui/js/grid/provider">
+        <settings>
+            <storageConfig>
+                <param name="indexField" xsi:type="string">license_id</param>
+            </storageConfig>
+            <updateUrl path="mui/index/render"/>
+        </settings>
+        <aclResource>Focus_LicenseServer::licenses</aclResource>
+        <dataProvider class="Magento\Framework\View\Element\UiComponent\DataProvider\DataProvider"
+                      name="focus_license_listing_data_source">
+            <settings>
+                <requestFieldName>license_id</requestFieldName>
+                <primaryFieldName>license_id</primaryFieldName>
+            </settings>
+        </dataProvider>
+    </dataSource>
+
+    <listingToolbar name="listing_top">
+        <settings>
+            <sticky>true</sticky>
+        </settings>
+        <bookmark name="bookmarks"/>
+        <columnsControls name="columns_controls"/>
+        <exportButton name="export_button"/>
+        <filterSearch name="fulltext"/>
+        <filters name="listing_filters">
+            <settings>
+                <templates>
+                    <filters>
+                        <select>
+                            <param name="template" xsi:type="string">ui/grid/filters/elements/ui-select</param>
+                            <param name="component" xsi:type="string">Magento_Ui/js/form/element/ui-select</param>
+                        </select>
+                    </filters>
+                </templates>
+            </settings>
+        </filters>
+        <massaction name="listing_massaction">
+            <action name="enable">
+                <settings>
+                    <confirm>
+                        <title translate="true">Activate Licenses</title>
+                        <message translate="true">Activate the selected licenses? Only currently suspended or expired licenses can be activated.</message>
+                    </confirm>
+                    <url path="focus_license/license/massStatus">
+                        <param name="action">unsuspend</param>
+                    </url>
+                    <type>enable</type>
+                    <label translate="true">Enable (Activate)</label>
+                </settings>
+            </action>
+            <action name="disable">
+                <settings>
+                    <confirm>
+                        <title translate="true">Suspend Licenses</title>
+                        <message translate="true">Suspend the selected licenses? Client stores enter restricted mode once their offline grace period ends.</message>
+                    </confirm>
+                    <url path="focus_license/license/massStatus">
+                        <param name="action">suspend</param>
+                    </url>
+                    <type>disable</type>
+                    <label translate="true">Disable (Suspend)</label>
+                </settings>
+            </action>
+            <action name="delete">
+                <settings>
+                    <confirm>
+                        <title translate="true">Archive Licenses</title>
+                        <message translate="true">Archive the selected licenses? This cannot be undone — archived licenses stop validating permanently.</message>
+                    </confirm>
+                    <url path="focus_license/license/massDelete"/>
+                    <type>delete</type>
+                    <label translate="true">Delete (Archive)</label>
+                </settings>
+            </action>
+        </massaction>
+        <paging name="listing_paging"/>
+    </listingToolbar>
+
+    <columns name="focus_license_columns">
+        <settings>
+            <editorConfig>
+                <param name="selectProvider" xsi:type="string">focus_license_listing.focus_license_listing.focus_license_columns.ids</param>
+                <param name="enabled" xsi:type="boolean">true</param>
+                <param name="indexField" xsi:type="string">license_id</param>
+            </editorConfig>
+            <childDefaults>
+                <param name="fieldAction" xsi:type="array">
+                    <item name="provider" xsi:type="string">focus_license_listing.focus_license_listing.focus_license_columns_editor</item>
+                    <item name="target" xsi:type="string">startEdit</item>
+                    <item name="params" xsi:type="array">
+                        <item name="0" xsi:type="string">${ $.$data.rowIndex }</item>
+                        <item name="1" xsi:type="boolean">true</item>
+                    </item>
+                </param>
+            </childDefaults>
+        </settings>
+
+        <selectionsColumn name="ids">
+            <settings>
+                <indexField>license_id</indexField>
+            </settings>
+        </selectionsColumn>
+
+        <column name="license_id">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">ID</label>
+                <sorting>asc</sorting>
+            </settings>
+        </column>
+
+        <column name="license_key">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">License Key</label>
+            </settings>
+        </column>
+
+        <column name="module_name">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Modules</label>
+                <sortable>false</sortable>
+            </settings>
+        </column>
+
+        <column name="license_revision">
+            <settings>
+                <filter>textRange</filter>
+                <label translate="true">Revision</label>
+            </settings>
+        </column>
+
+        <column name="licensee_name">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Licensee</label>
+            </settings>
+        </column>
+
+        <column name="licensee_email">
+            <settings>
+                <filter>text</filter>
+                <label translate="true">Email</label>
+            </settings>
+        </column>
+
+        <column name="plan">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Plan</label>
+                <options class="Focus\LicenseServer\Model\Config\Source\Plan"/>
+            </settings>
+        </column>
+
+        <column name="status">
+            <settings>
+                <filter>select</filter>
+                <label translate="true">Status</label>
+                <options class="Focus\LicenseServer\Model\Config\Source\Status"/>
+            </settings>
+        </column>
+
+        <column name="expires_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Expires At</label>
+            </settings>
+        </column>
+
+        <column name="created_at" class="Magento\Ui\Component\Listing\Columns\Date" component="Magento_Ui/js/grid/columns/date">
+            <settings>
+                <filter>dateRange</filter>
+                <dataType>date</dataType>
+                <label translate="true">Created</label>
+            </settings>
+        </column>
+
+        <actionsColumn name="actions" class="Focus\LicenseServer\Ui\Component\Listing\Column\LicenseActions">
+            <settings>
+                <indexField>license_id</indexField>
+                <label translate="true">Actions</label>
+            </settings>
+        </actionsColumn>
+    </columns>
+
+</listing>

@@ -1,0 +1,102 @@
+{
+    "focus_license": {
+        "column": {
+            "license_id": true,
+            "license_key": true,
+            "secret": true,
+            "licensee_name": true,
+            "licensee_email": true,
+            "plan": true,
+            "status": true,
+            "expires_at": true,
+            "max_domains": true,
+            "license_revision": true,
+            "notes": true,
+            "created_at": true,
+            "updated_at": true
+        },
+        "index": {
+            "FOCUS_LICENSE_STATUS_EXPIRES_AT": true,
+            "FOCUS_LICENSE_LICENSEE_EMAIL": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FOCUS_LICENSE_LICENSE_KEY": true
+        }
+    },
+    "focus_license_module": {
+        "column": {
+            "id": true,
+            "license_id": true,
+            "module_name": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FOCUS_LICENSE_MODULE_LICENSE_ID_FOCUS_LICENSE_LICENSE_ID": true,
+            "FOCUS_LICENSE_MODULE_LICENSE_ID_MODULE_NAME": true
+        }
+    },
+    "focus_license_domain": {
+        "column": {
+            "domain_id": true,
+            "license_id": true,
+            "domain_raw": true,
+            "domain_normalized": true,
+            "domain_type": true,
+            "status": true,
+            "first_ip": true,
+            "activated_at": true,
+            "revoked_at": true,
+            "last_validated_at": true
+        },
+        "index": {
+            "FOCUS_LICENSE_DOMAIN_DOMAIN_NORMALIZED": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FOCUS_LICENSE_DOMAIN_LICENSE_ID_FOCUS_LICENSE_LICENSE_ID": true,
+            "FOCUS_LICENSE_DOMAIN_LICENSE_ID_DOMAIN_NORMALIZED": true
+        }
+    },
+    "focus_license_status_history": {
+        "column": {
+            "history_id": true,
+            "license_id": true,
+            "from_status": true,
+            "to_status": true,
+            "actor": true,
+            "reason": true,
+            "created_at": true
+        },
+        "index": {
+            "FOCUS_LICENSE_STATUS_HISTORY_LICENSE_ID_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true,
+            "FOCUS_LICENSE_STATUS_HISTORY_LICENSE_ID_FOCUS_LICENSE_LICENSE_ID": true
+        }
+    },
+    "focus_validation_log": {
+        "column": {
+            "log_id": true,
+            "license_key_prefix": true,
+            "license_id": true,
+            "module_name": true,
+            "requested_modules": true,
+            "allowed_modules": true,
+            "client_revision": true,
+            "domain_normalized": true,
+            "action": true,
+            "result_code": true,
+            "ip": true,
+            "created_at": true
+        },
+        "index": {
+            "FOCUS_VALIDATION_LOG_LICENSE_ID_CREATED_AT": true,
+            "FOCUS_VALIDATION_LOG_CREATED_AT": true
+        },
+        "constraint": {
+            "PRIMARY": true
+        }
+    }
+}
