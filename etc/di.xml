@@ -42,11 +42,23 @@
         <arguments>
             <argument name="commands" xsi:type="array">
                 <item name="focus_license_generate_keys" xsi:type="object">Focus\LicenseServer\Console\Command\GenerateKeysCommand</item>
+                <item name="focus_license_export_keys" xsi:type="object">Focus\LicenseServer\Console\Command\ExportKeysCommand</item>
+                <item name="focus_license_import_keys" xsi:type="object">Focus\LicenseServer\Console\Command\ImportKeysCommand</item>
             </argument>
         </arguments>
     </type>
     <!-- Proxy the key manager so constructing the CLI command list stays cheap -->
     <type name="Focus\LicenseServer\Console\Command\GenerateKeysCommand">
+        <arguments>
+            <argument name="keyPairManager" xsi:type="object">Focus\LicenseServer\Service\KeyPairManager\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Focus\LicenseServer\Console\Command\ExportKeysCommand">
+        <arguments>
+            <argument name="keyPairManager" xsi:type="object">Focus\LicenseServer\Service\KeyPairManager\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="Focus\LicenseServer\Console\Command\ImportKeysCommand">
         <arguments>
             <argument name="keyPairManager" xsi:type="object">Focus\LicenseServer\Service\KeyPairManager\Proxy</argument>
         </arguments>

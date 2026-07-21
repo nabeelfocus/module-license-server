@@ -72,6 +72,76 @@ class KeyPairManager
         ];
     }
 
+    /**
+     * Import an EXISTING signing identity (key_id + key pair) into this
+     * instance. This is how the one production signing identity is moved to
+     * the machine that will actually issue licenses — never by copying the
+     * encrypted DB value, because the private key is encrypted with each
+     * store's own crypt key and would not decrypt elsewhere.
+     *
+     * The pair is verified with a sign/verify round-trip before it is stored,
+     * so a truncated or mismatched key can never be silently installed.
+     *
+     * @param string $keyId
+     * @param string $publicKeyBase64
+     * @param string $privateKeyBase64
+     * @param bool   $force Overwrite an existing identity on this instance
+     * @throws LocalizedException
+     */
+    public function import(
+        string $keyId,
+        string $publicKeyBase64,
+        string $privateKeyBase64,
+        bool $force = false
+    ): void {
+        $keyId = trim($keyId);
+        if ($keyId === '') {
+            throw new LocalizedException(__('A key id is required.'));
+        }
+
+        if (!$force && $this->getKeyId() !== '' && $this->getKeyId() !== $keyId) {
+            throw new LocalizedException(__(
+                'This instance already holds signing identity "%1". Use --force to replace it — '
+                . 'every deployed client that only knows the old public key will stop validating.',
+                $this->getKeyId()
+            ));
+        }
+
+        $publicKey  = base64_decode(trim($publicKeyBase64), true);
+        $privateKey = base64_decode(trim($privateKeyBase64), true);
+
+        if ($publicKey === false || $privateKey === false) {
+            throw new LocalizedException(__('Public and private keys must be valid base64.'));
+        }
+        if (strlen($publicKey) !== SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES) {
+            throw new LocalizedException(__('Public key must be %1 bytes.', SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES));
+        }
+        if (strlen($privateKey) !== SODIUM_CRYPTO_SIGN_SECRETKEYBYTES) {
+            throw new LocalizedException(__('Private key must be %1 bytes.', SODIUM_CRYPTO_SIGN_SECRETKEYBYTES));
+        }
+
+        // Prove the two halves belong together before trusting them.
+        try {
+            $probe = 'focus-licensing-key-import-probe';
+            $signature = sodium_crypto_sign_detached($probe, $privateKey);
+            if (!sodium_crypto_sign_verify_detached($signature, $probe, $publicKey)) {
+                throw new LocalizedException(__('The private key does not match the public key.'));
+            }
+        } catch (\SodiumException $e) {
+            throw new LocalizedException(__('Key pair could not be verified: %1', $e->getMessage()));
+        }
+
+        $this->configWriter->save(self::XML_PATH_KEY_ID, $keyId);
+        $this->configWriter->save(self::XML_PATH_PUBLIC_KEY, base64_encode($publicKey));
+        // Re-encrypted with THIS store's crypt key — that is why a raw DB copy fails.
+        $this->configWriter->save(
+            self::XML_PATH_PRIVATE_KEY,
+            $this->encryptor->encrypt(base64_encode($privateKey))
+        );
+
+        $this->cacheTypeList->cleanType(ConfigCache::TYPE_IDENTIFIER);
+    }
+
     public function getKeyId(): string
     {
         return (string) $this->scopeConfig->getValue(self::XML_PATH_KEY_ID);
