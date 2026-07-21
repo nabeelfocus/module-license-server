@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Controller\Adminhtml\License;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -23,6 +29,12 @@ class Save extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';
 
+    /**
+     * @param Context $context
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param LicenseFactory $licenseFactory
+     * @param LicenseGeneratorService $generator
+     */
     public function __construct(
         Context $context,
         private readonly LicenseRepositoryInterface $licenseRepository,
@@ -32,6 +44,9 @@ class Save extends Action implements HttpPostActionInterface
         parent::__construct($context);
     }
 
+    /**
+     * @return void
+     */
     public function execute()
     {
         $redirect  = $this->resultRedirectFactory->create();

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
@@ -19,6 +25,11 @@ class ResponseSigner
     private ?string $privateKey = null;
     private bool $keyLoaded = false;
 
+    /**
+     * @param KeyPairManager $keyPairManager
+     * @param SignaturePayload $signaturePayload
+     * @param Logger $logger
+     */
     public function __construct(
         private readonly KeyPairManager $keyPairManager,
         private readonly SignaturePayload $signaturePayload,
@@ -52,6 +63,9 @@ class ResponseSigner
         return $result;
     }
 
+    /**
+     * @return ?string
+     */
     private function loadPrivateKey(): ?string
     {
         if (!$this->keyLoaded) {

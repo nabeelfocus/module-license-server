@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Focus\LicenseServer\Api\LicenseRepositoryInterface;
@@ -30,6 +36,12 @@ class HmacAuthenticator
 
     private const NONCE_CACHE_PREFIX = 'focus_license_nonce_';
 
+    /**
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param SecretCipher $secretCipher
+     * @param RestRequest $request
+     * @param CacheInterface $cache
+     */
     public function __construct(
         private readonly LicenseRepositoryInterface $licenseRepository,
         private readonly SecretCipher $secretCipher,
@@ -80,6 +92,10 @@ class HmacAuthenticator
         return hash_equals($expected, $signature) ? null : 'BL-4010';
     }
 
+    /**
+     * @param string $action
+     * @return string
+     */
     private function buildStringToSign(string $action): string
     {
         return implode('|', [

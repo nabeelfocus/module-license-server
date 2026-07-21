@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Controller\Adminhtml\License;
 
 use Focus\LicenseServer\Api\LicenseManagementInterface;
@@ -19,6 +25,11 @@ class Delete extends Action implements HttpGetActionInterface, HttpPostActionInt
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';
 
+    /**
+     * @param Context $context
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param LicenseManagementInterface $licenseManagement
+     */
     public function __construct(
         Context $context,
         private readonly LicenseRepositoryInterface $licenseRepository,
@@ -27,6 +38,9 @@ class Delete extends Action implements HttpGetActionInterface, HttpPostActionInt
         parent::__construct($context);
     }
 
+    /**
+     * @return void
+     */
     public function execute()
     {
         $redirect  = $this->resultRedirectFactory->create();

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Magento\Framework\App\Cache\Type\Config as ConfigCache;
@@ -27,6 +33,12 @@ class KeyPairManager
     public const XML_PATH_PUBLIC_KEY = 'focus_license/security/signing_public_key';
     public const XML_PATH_PRIVATE_KEY = 'focus_license/security/signing_private_key';
 
+    /**
+     * @param ScopeConfigInterface $scopeConfig
+     * @param WriterInterface $configWriter
+     * @param EncryptorInterface $encryptor
+     * @param TypeListInterface $cacheTypeList
+     */
     public function __construct(
         private readonly ScopeConfigInterface $scopeConfig,
         private readonly WriterInterface $configWriter,
@@ -142,11 +154,17 @@ class KeyPairManager
         $this->cacheTypeList->cleanType(ConfigCache::TYPE_IDENTIFIER);
     }
 
+    /**
+     * @return string
+     */
     public function getKeyId(): string
     {
         return (string) $this->scopeConfig->getValue(self::XML_PATH_KEY_ID);
     }
 
+    /**
+     * @return string
+     */
     public function getPublicKey(): string
     {
         return (string) $this->scopeConfig->getValue(self::XML_PATH_PUBLIC_KEY);

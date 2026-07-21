@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Ui\DataProvider;
 
 use Focus\LicenseServer\Model\ResourceModel\License\CollectionFactory;
@@ -13,6 +19,14 @@ class LicenseDataProvider extends AbstractDataProvider
 {
     private array $loadedData = [];
 
+    /**
+     * @param string $name
+     * @param string $primaryFieldName
+     * @param string $requestFieldName
+     * @param CollectionFactory $collectionFactory
+     * @param array $meta
+     * @param array $data
+     */
     public function __construct(
         string $name,
         string $primaryFieldName,
@@ -25,6 +39,9 @@ class LicenseDataProvider extends AbstractDataProvider
         $this->collection = $collectionFactory->create();
     }
 
+    /**
+     * @return array
+     */
     public function getData(): array
     {
         if (!empty($this->loadedData)) {

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Magento\Framework\Encryption\EncryptorInterface;
@@ -17,6 +23,9 @@ class SecretCipher
     /** Magento encryptor envelope: "<key_version>:<cipher_version>:<base64>" */
     private const ENVELOPE_PATTERN = '/^\d+:\d+:.+$/';
 
+    /**
+     * @param EncryptorInterface $encryptor
+     */
     public function __construct(
         private readonly EncryptorInterface $encryptor
     ) {}

@@ -1,6 +1,6 @@
 {
     "name": "focus/module-license-server",
-    "description": "Focus internal license server: license keys, domains, validation API",
+    "description": "Focus license server: license issuing, domain registration, Ed25519 signed validation API and admin management",
     "type": "magento2-module",
     "license": "proprietary",
     "require": {
@@ -8,12 +8,11 @@
         "magento/framework": "*",
         "magento/module-backend": "*",
         "magento/module-ui": "*",
-        "magento/module-webapi": "*"
+        "magento/module-webapi": "*",
+        "magento/module-cron": "*"
     },
     "autoload": {
-        "files": [
-            "registration.php"
-        ],
+        "files": ["registration.php"],
         "psr-4": {
             "Focus\\LicenseServer\\": ""
         }

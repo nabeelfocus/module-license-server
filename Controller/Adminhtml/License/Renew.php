@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Controller\Adminhtml\License;
 
 use Focus\LicenseServer\Api\LicenseManagementInterface;
@@ -18,6 +24,10 @@ class Renew extends Action implements HttpGetActionInterface, HttpPostActionInte
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';
 
+    /**
+     * @param Context $context
+     * @param LicenseManagementInterface $licenseManagement
+     */
     public function __construct(
         Context $context,
         private readonly LicenseManagementInterface $licenseManagement
@@ -25,6 +35,9 @@ class Renew extends Action implements HttpGetActionInterface, HttpPostActionInte
         parent::__construct($context);
     }
 
+    /**
+     * @return void
+     */
     public function execute()
     {
         $redirect  = $this->resultRedirectFactory->create();

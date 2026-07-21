@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Magento\Framework\App\CacheInterface;
@@ -31,6 +37,9 @@ class ApiRateLimiter
     /** Block duration once a limit is exceeded */
     private const BLOCK_SECONDS = 600;
 
+    /**
+     * @param CacheInterface $cache
+     */
     public function __construct(
         private readonly CacheInterface $cache
     ) {}
@@ -72,6 +81,12 @@ class ApiRateLimiter
         }
     }
 
+    /**
+     * @param string $prefix
+     * @param string $ip
+     * @param int $window
+     * @return int
+     */
     private function increment(string $prefix, string $ip, int $window): int
     {
         $key = $prefix . $this->ipKey($ip);
@@ -81,6 +96,10 @@ class ApiRateLimiter
         return $count;
     }
 
+    /**
+     * @param string $ip
+     * @return string
+     */
     private function ipKey(string $ip): string
     {
         return hash('sha256', $ip);

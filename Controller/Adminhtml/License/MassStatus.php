@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Controller\Adminhtml\License;
 
 use Focus\LicenseServer\Api\LicenseManagementInterface;
@@ -23,6 +29,12 @@ class MassStatus extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';
 
+    /**
+     * @param Context $context
+     * @param Filter $filter
+     * @param CollectionFactory $collectionFactory
+     * @param LicenseManagementInterface $licenseManagement
+     */
     public function __construct(
         Context $context,
         private readonly Filter $filter,
@@ -32,6 +44,9 @@ class MassStatus extends Action implements HttpPostActionInterface
         parent::__construct($context);
     }
 
+    /**
+     * @return void
+     */
     public function execute()
     {
         $redirect = $this->resultRedirectFactory->create();

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -17,6 +23,11 @@ use Magento\Framework\Stdlib\DateTime\DateTime;
  */
 class LicenseManagementService implements LicenseManagementInterface
 {
+    /**
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param LicenseStateManagerInterface $stateManager
+     * @param DateTime $dateTime
+     */
     public function __construct(
         private readonly LicenseRepositoryInterface $licenseRepository,
         private readonly LicenseStateManagerInterface $stateManager,

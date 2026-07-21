@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Model\Config\Source;
 
 use Exception;
@@ -28,11 +34,18 @@ class Modules implements OptionSourceInterface
         'Focus_LicenseServer'
     ];
 
+    /**
+     * @param ModuleListInterface $moduleList
+     * @param LicenseModuleCollectionFactory $moduleCollectionFactory
+     */
     public function __construct(
         private readonly ModuleListInterface $moduleList,
         private readonly LicenseModuleCollectionFactory $moduleCollectionFactory
     ) {}
 
+    /**
+     * @return array
+     */
     public function toOptionArray(): array
     {
         $names = [];

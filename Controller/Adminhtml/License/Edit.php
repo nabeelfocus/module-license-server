@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Controller\Adminhtml\License;
 
 use Focus\LicenseServer\Api\LicenseRepositoryInterface;
@@ -17,6 +23,11 @@ class Edit extends Action implements HttpGetActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';
 
+    /**
+     * @param Context $context
+     * @param PageFactory $pageFactory
+     * @param LicenseRepositoryInterface $licenseRepository
+     */
     public function __construct(
         Context $context,
         private readonly PageFactory $pageFactory,
@@ -25,6 +36,9 @@ class Edit extends Action implements HttpGetActionInterface
         parent::__construct($context);
     }
 
+    /**
+     * @return void
+     */
     public function execute()
     {
         $licenseId = (int) $this->getRequest()->getParam('license_id');

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Model\Config\Source;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -8,6 +14,9 @@ use Magento\Framework\Data\OptionSourceInterface;
 
 class Plan implements OptionSourceInterface
 {
+    /**
+     * @return array
+     */
     public function toOptionArray(): array
     {
         return [

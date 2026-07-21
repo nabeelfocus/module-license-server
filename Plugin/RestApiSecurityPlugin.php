@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Plugin;
 
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
@@ -29,6 +35,15 @@ use Magento\Framework\Webapi\Rest\Request as RestRequest;
  */
 class RestApiSecurityPlugin
 {
+    /**
+     * @param HmacAuthenticator $hmacAuthenticator
+     * @param ApiRateLimiter $rateLimiter
+     * @param ValidationResultFactory $resultFactory
+     * @param ResponseSigner $responseSigner
+     * @param RestRequest $request
+     * @param DateTime $dateTime
+     * @param Random $random
+     */
     public function __construct(
         private readonly HmacAuthenticator $hmacAuthenticator,
         private readonly ApiRateLimiter $rateLimiter,
@@ -158,6 +173,12 @@ class RestApiSecurityPlugin
         return null;
     }
 
+    /**
+     * @param string $code
+     * @param string $message
+     * @param string $domain
+     * @return ValidationResultInterface
+     */
     private function errorResult(
         string $code,
         string $message,
@@ -179,6 +200,9 @@ class RestApiSecurityPlugin
         return $this->responseSigner->sign($result);
     }
 
+    /**
+     * @return string
+     */
     private function generateRequestId(): string
     {
         try {
@@ -188,6 +212,9 @@ class RestApiSecurityPlugin
         }
     }
 
+    /**
+     * @return ?string
+     */
     private function getClientIp(): ?string
     {
         if (!method_exists($this->request, 'getClientIp')) {

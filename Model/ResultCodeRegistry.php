@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Model;
 
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
@@ -88,16 +94,28 @@ class ResultCodeRegistry
         return self::CODES;
     }
 
+    /**
+     * @param string $code
+     * @return string
+     */
     public function getLabel(string $code): string
     {
         return self::CODES[$code]['label'] ?? $code;
     }
 
+    /**
+     * @param string $code
+     * @return string
+     */
     public function getDescription(string $code): string
     {
         return self::CODES[$code]['description'] ?? 'No description available for this code.';
     }
 
+    /**
+     * @param string $code
+     * @return string
+     */
     public function getSeverity(string $code): string
     {
         return self::CODES[$code]['severity'] ?? self::SEVERITY_WARNING;

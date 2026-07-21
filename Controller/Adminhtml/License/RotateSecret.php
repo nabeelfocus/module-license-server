@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Controller\Adminhtml\License;
 
 use Focus\LicenseServer\Api\LicenseRepositoryInterface;
@@ -13,6 +19,11 @@ class RotateSecret extends Action
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';
 
+    /**
+     * @param Context $context
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param LicenseGeneratorService $generator
+     */
     public function __construct(
         Context $context,
         private readonly LicenseRepositoryInterface $licenseRepository,
@@ -21,6 +32,9 @@ class RotateSecret extends Action
         parent::__construct($context);
     }
 
+    /**
+     * @return void
+     */
     public function execute()
     {
         $licenseId = (int) $this->getRequest()->getParam('license_id');

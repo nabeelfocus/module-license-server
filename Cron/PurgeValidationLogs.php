@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Cron;
 
 use Focus\LicenseServer\Model\ResourceModel\ValidationLog\CollectionFactory as ValidationLogCollectionFactory;
@@ -16,11 +22,18 @@ class PurgeValidationLogs
     /** Retention window in days */
     private const RETENTION_DAYS = 180;
 
+    /**
+     * @param ValidationLogCollectionFactory $logCollectionFactory
+     * @param Logger $logger
+     */
     public function __construct(
         private readonly ValidationLogCollectionFactory $logCollectionFactory,
         private readonly Logger $logger
     ) {}
 
+    /**
+     * @return void
+     */
     public function execute(): void
     {
         try {

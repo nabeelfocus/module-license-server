@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -35,6 +41,21 @@ class LicenseValidationService implements LicenseValidationInterface
     /** Expiry warning threshold in days */
     private const EXPIRY_WARNING_DAYS = 30;
 
+    /**
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param ValidationResultFactory $resultFactory
+     * @param DomainInfoFactory $domainInfoFactory
+     * @param \Focus\LicenseServer\Model\ValidationLogFactory $validationLogFactory
+     * @param \Focus\LicenseServer\Model\LicenseDomainFactory $licenseDomainFactory
+     * @param \Focus\LicenseServer\Model\ResourceModel\LicenseDomain\CollectionFactory $domainCollectionFactory
+     * @param DomainNormalizerService $domainNormalizer
+     * @param ResponseSigner $responseSigner
+     * @param SecretCipher $secretCipher
+     * @param DateTime $dateTime
+     * @param Random $random
+     * @param RequestInterface $request
+     * @param Logger $logger
+     */
     public function __construct(
         private readonly LicenseRepositoryInterface $licenseRepository,
         private readonly ValidationResultFactory $resultFactory,
@@ -293,6 +314,13 @@ class LicenseValidationService implements LicenseValidationInterface
         return $this->validate($licenseKey, $domain, $modules);
     }
 
+    /**
+     * @param string $requestId
+     * @param LicenseInterface $license
+     * @param string $domain
+     * @param array $allowedModules
+     * @return ValidationResultInterface
+     */
     private function successResult(
         string $requestId,
         LicenseInterface $license,
@@ -348,6 +376,14 @@ class LicenseValidationService implements LicenseValidationInterface
         return $infos;
     }
 
+    /**
+     * @param string $requestId
+     * @param string $code
+     * @param string $message
+     * @param string $domain
+     * @param ?LicenseInterface $license
+     * @return ValidationResultInterface
+     */
     private function errorResult(
         string $requestId,
         string $code,
@@ -371,6 +407,10 @@ class LicenseValidationService implements LicenseValidationInterface
         return $this->responseSigner->sign($result);
     }
 
+    /**
+     * @param LicenseInterface $license
+     * @return string
+     */
     private function buildExpiryMessage(LicenseInterface $license): string
     {
         $days = $license->daysUntilExpiry();
@@ -390,6 +430,9 @@ class LicenseValidationService implements LicenseValidationInterface
         return '';
     }
 
+    /**
+     * @return ?string
+     */
     private function getClientIp(): ?string
     {
         if (!method_exists($this->request, 'getClientIp')) {
@@ -435,6 +478,9 @@ class LicenseValidationService implements LicenseValidationInterface
         }
     }
 
+    /**
+     * @return string
+     */
     private function generateRequestId(): string
     {
         try {

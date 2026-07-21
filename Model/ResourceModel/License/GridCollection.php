@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Model\ResourceModel\License;
 
 use Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult;
@@ -17,6 +23,9 @@ use Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult;
  */
 class GridCollection extends SearchResult
 {
+    /**
+     * @return void
+     */
     protected function _initSelect()
     {
         $moduleExpr = new \Zend_Db_Expr(sprintf(

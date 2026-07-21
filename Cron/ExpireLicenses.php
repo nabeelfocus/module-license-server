@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Cron;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -18,12 +24,20 @@ class ExpireLicenses
 {
     private const BATCH_SIZE = 100;
 
+    /**
+     * @param CollectionFactory $collectionFactory
+     * @param LicenseStateManagerInterface $stateManager
+     * @param Logger $logger
+     */
     public function __construct(
         private readonly CollectionFactory $collectionFactory,
         private readonly LicenseStateManagerInterface $stateManager,
         private readonly Logger $logger
     ) {}
 
+    /**
+     * @return void
+     */
     public function execute(): void
     {
         $this->logger->info('Focus_LicenseServer: ExpireLicenses cron started.');

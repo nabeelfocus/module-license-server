@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\ViewModel;
 
 use Focus\LicenseServer\Model\ResultCodeRegistry;
@@ -12,6 +18,9 @@ use Magento\Framework\View\Element\Block\ArgumentInterface;
  */
 class ResultCodeReference implements ArgumentInterface
 {
+    /**
+     * @param ResultCodeRegistry $registry
+     */
     public function __construct(
         private readonly ResultCodeRegistry $registry
     ) {}

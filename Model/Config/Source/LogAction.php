@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
@@ -10,6 +16,9 @@ use Magento\Framework\Data\OptionSourceInterface;
  */
 class LogAction implements OptionSourceInterface
 {
+    /**
+     * @return array
+     */
     public function toOptionArray(): array
     {
         return [

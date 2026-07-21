@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\ViewModel;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -25,6 +31,14 @@ class LicenseDetails implements ArgumentInterface
     private bool $licenseLoaded = false;
     private ?array $recentValidations = null;
 
+    /**
+     * @param RequestInterface $request
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param CollectionFactory $domainCollectionFactory
+     * @param ValidationLogCollectionFactory $logCollectionFactory
+     * @param KeyPairManager $keyPairManager
+     * @param ResultCodeRegistry $resultCodeRegistry
+     */
     public function __construct(
         private readonly RequestInterface               $request,
         private readonly LicenseRepositoryInterface     $licenseRepository,
@@ -67,6 +81,9 @@ class LicenseDetails implements ArgumentInterface
         return $rows;
     }
 
+    /**
+     * @return ?LicenseInterface
+     */
     public function getLicense(): ?LicenseInterface
     {
         if (!$this->licenseLoaded) {
@@ -127,6 +144,9 @@ class LicenseDetails implements ArgumentInterface
         return $this->recentValidations = $rows;
     }
 
+    /**
+     * @return string
+     */
     public function getSigningKeyId(): string
     {
         return $this->keyPairManager->getKeyId();

@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Repository;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -29,6 +35,15 @@ class LicenseRepository implements LicenseRepositoryInterface
      */
     private array $cache = [];
 
+    /**
+     * @param LicenseFactory $licenseFactory
+     * @param LicenseResource $resource
+     * @param CollectionFactory $collectionFactory
+     * @param LicenseSearchResultsInterfaceFactory $searchResultsFactory
+     * @param CollectionProcessorInterface $collectionProcessor
+     * @param SecretCipher $secretCipher
+     * @param Logger $logger
+     */
     public function __construct(
         private readonly LicenseFactory $licenseFactory,
         private readonly LicenseResource $resource,
@@ -39,6 +54,10 @@ class LicenseRepository implements LicenseRepositoryInterface
         private readonly Logger $logger
     ) {}
 
+    /**
+     * @param int $licenseId
+     * @return LicenseInterface
+     */
     public function getById(int $licenseId): LicenseInterface
     {
         if (isset($this->cache[$licenseId])) {
@@ -56,6 +75,10 @@ class LicenseRepository implements LicenseRepositoryInterface
         return $license;
     }
 
+    /**
+     * @param string $licenseKey
+     * @return LicenseInterface
+     */
     public function getByKey(string $licenseKey): LicenseInterface
     {
         $license = $this->licenseFactory->create();
@@ -69,6 +92,10 @@ class LicenseRepository implements LicenseRepositoryInterface
         return $license;
     }
 
+    /**
+     * @param LicenseInterface $license
+     * @return LicenseInterface
+     */
     public function save(LicenseInterface $license): LicenseInterface
     {
         try {
@@ -95,6 +122,10 @@ class LicenseRepository implements LicenseRepositoryInterface
         return $license;
     }
 
+    /**
+     * @param SearchCriteriaInterface $searchCriteria
+     * @return LicenseSearchResultsInterface
+     */
     public function getList(SearchCriteriaInterface $searchCriteria): LicenseSearchResultsInterface
     {
         $collection = $this->collectionFactory->create();

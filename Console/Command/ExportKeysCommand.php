@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Console\Command;
 
 use Focus\LicenseServer\Service\KeyPairManager;
@@ -26,12 +32,18 @@ use Symfony\Component\Console\Output\OutputInterface;
  */
 class ExportKeysCommand extends Command
 {
+    /**
+     * @param KeyPairManager $keyPairManager
+     */
     public function __construct(
         private readonly KeyPairManager $keyPairManager
     ) {
         parent::__construct();
     }
 
+    /**
+     * @return void
+     */
     protected function configure(): void
     {
         $this->setName('focus:license:export-keys')
@@ -40,6 +52,11 @@ class ExportKeysCommand extends Command
         parent::configure();
     }
 
+    /**
+     * @param InputInterface $input
+     * @param OutputInterface $output
+     * @return int
+     */
     protected function execute(InputInterface $input, OutputInterface $output): int
     {
         $keyId      = $this->keyPairManager->getKeyId();

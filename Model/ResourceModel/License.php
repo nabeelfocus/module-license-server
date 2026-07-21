@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Model\ResourceModel;
 
 use Magento\Framework\Model\AbstractModel;
@@ -14,6 +20,12 @@ class License extends AbstractDb
     private \Focus\LicenseServer\Model\LicenseModuleFactory $licenseModuleFactory;
     private \Focus\LicenseServer\Model\ResourceModel\LicenseModule\CollectionFactory $licenseModuleCollectionFactory;
 
+    /**
+     * @param \Magento\Framework\Model\ResourceModel\Db\Context $context
+     * @param \Focus\LicenseServer\Model\LicenseModuleFactory $licenseModuleFactory
+     * @param \Focus\LicenseServer\Model\ResourceModel\LicenseModule\CollectionFactory $licenseModuleCollectionFactory
+     * @param mixed $connectionName
+     */
     public function __construct(
         \Magento\Framework\Model\ResourceModel\Db\Context $context,
         \Focus\LicenseServer\Model\LicenseModuleFactory $licenseModuleFactory,
@@ -25,6 +37,9 @@ class License extends AbstractDb
         parent::__construct($context, $connectionName);
     }
 
+    /**
+     * @return void
+     */
     protected function _construct(): void
     {
         $this->_init('focus_license', 'license_id');

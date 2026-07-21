@@ -1,6 +1,12 @@
 <?php
 declare(strict_types=1);
 
+/**
+ * Copyright © Focus. All rights reserved.
+ * @author Focus Team
+ * @package Focus_LicenseServer
+ */
+
 namespace Focus\LicenseServer\Service;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
@@ -39,6 +45,12 @@ class LicenseStateManager implements LicenseStateManagerInterface
         LicenseInterface::STATUS_ARCHIVED  => [], // terminal
     ];
 
+    /**
+     * @param LicenseRepositoryInterface $licenseRepository
+     * @param StatusHistoryFactory $statusHistoryFactory
+     * @param EventManager $eventManager
+     * @param Logger $logger
+     */
     public function __construct(
         private readonly LicenseRepositoryInterface $licenseRepository,
         private readonly StatusHistoryFactory $statusHistoryFactory,
@@ -46,12 +58,24 @@ class LicenseStateManager implements LicenseStateManagerInterface
         private readonly Logger $logger
     ) {}
 
+    /**
+     * @param LicenseInterface $license
+     * @param string $toStatus
+     * @return bool
+     */
     public function canTransition(LicenseInterface $license, string $toStatus): bool
     {
         $allowed = self::TRANSITIONS[$license->getStatus()] ?? [];
         return in_array($toStatus, $allowed, true);
     }
 
+    /**
+     * @param LicenseInterface $license
+     * @param string $toStatus
+     * @param string $actor
+     * @param string $reason
+     * @return LicenseInterface
+     */
     public function transition(
         LicenseInterface $license,
         string $toStatus,
@@ -93,6 +117,14 @@ class LicenseStateManager implements LicenseStateManagerInterface
         return $license;
     }
 
+    /**
+     * @param LicenseInterface $license
+     * @param string $fromStatus
+     * @param string $toStatus
+     * @param string $actor
+     * @param string $reason
+     * @return void
+     */
     private function writeHistoryRow(
         LicenseInterface $license,
         string $fromStatus,
