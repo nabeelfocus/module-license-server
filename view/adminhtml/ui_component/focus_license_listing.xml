@@ -141,7 +141,9 @@
             </settings>
         </column>
 
-        <column name="module_name">
+        <column name="module_name"
+                class="Focus\LicenseServer\Ui\Component\Listing\Column\AllowedModules"
+                component="Focus_LicenseServer/js/grid/columns/allowed-modules">
             <settings>
                 <filter>text</filter>
                 <label translate="true">Modules</label>

@@ -1,0 +1,18 @@
+<!-- ko if: $col.hasModules($row()) -->
+<span data-bind="text: $col.getCountLabel($row())"
+      style="display:inline-block;background:#e8f1d9;color:#4c6b14;border-radius:10px;padding:2px 9px;font-size:11px;font-weight:700;white-space:nowrap"></span>
+<div data-bind="text: $col.getPreview($row())"
+     style="font-size:11px;color:#666;font-family:monospace;word-break:break-all;margin-top:4px;line-height:1.5"></div>
+<!-- ko if: $col.getMoreLabel($row()) -->
+<span data-bind="text: $col.getMoreLabel($row())" style="font-size:11px;color:#999"></span>
+<!-- /ko -->
+&#160;
+<a href="#"
+   style="white-space:nowrap;font-size:12px"
+   data-bind="click: function(d, e){ e.preventDefault(); $col.showModules($row()); }, clickBubble: false">
+    [View All]
+</a>
+<!-- /ko -->
+<!-- ko ifnot: $col.hasModules($row()) -->
+<span style="color:#bbb">—</span>
+<!-- /ko -->

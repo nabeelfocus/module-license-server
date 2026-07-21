@@ -31,7 +31,21 @@ $license = $viewModel->getLicense();
         </tr>
         <tr>
             <th><?= $escaper->escapeHtml(__('Allowed Modules')) ?></th>
-            <td><?= $escaper->escapeHtml(implode(', ', $license->getAllowedModules()) ?: '—') ?></td>
+            <td>
+                <?php $allowed = $license->getAllowedModules(); sort($allowed); ?>
+                <?php if (empty($allowed)): ?>
+                    &mdash;
+                <?php else: ?>
+                    <span class="focus-result-badge focus-result-badge--ok">
+                        <?= $escaper->escapeHtml(__('%1 module(s)', count($allowed))) ?>
+                    </span>
+                    <div class="focus-mod-chips">
+                        <?php foreach ($allowed as $moduleName): ?>
+                            <span class="focus-mod-chip"><?= $escaper->escapeHtml($moduleName) ?></span>
+                        <?php endforeach; ?>
+                    </div>
+                <?php endif; ?>
+            </td>
         </tr>
         <tr>
             <th><?= $escaper->escapeHtml(__('Last Updated')) ?></th>
