@@ -140,6 +140,23 @@ class ValidationResult extends DataObject implements ValidationResultInterface
     }
 
     /**
+     * @return int
+     */
+    public function getMaxDomains(): int
+    {
+        return (int) $this->getData(self::MAX_DOMAINS);
+    }
+
+    /**
+     * @param int $maxDomains
+     * @return self
+     */
+    public function setMaxDomains(int $maxDomains): self
+    {
+        return $this->setData(self::MAX_DOMAINS, $maxDomains);
+    }
+
+    /**
      * @return array
      */
     public function getDomains(): array

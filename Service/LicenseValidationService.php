@@ -337,6 +337,7 @@ class LicenseValidationService implements LicenseValidationInterface
                ->setExpiresAt($license->getExpiresAt())
                ->setLicenseRevision($license->getLicenseRevision())
                ->setPlan($license->getPlan())
+               ->setMaxDomains((int) $license->getMaxDomains())
                ->setDomains($this->buildDomainInfos((int) $license->getLicenseId()))
                ->setDomain($domain)
                ->setCheckAgainIn(self::CHECK_AGAIN_IN)

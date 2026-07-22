@@ -29,6 +29,7 @@ interface ValidationResultInterface
     public const ALLOWED_MODULES = 'allowed_modules';
     public const LICENSE_REVISION = 'license_revision';
     public const PLAN           = 'plan';
+    public const MAX_DOMAINS    = 'max_domains';
     public const DOMAINS        = 'domains';
     public const EXPIRES_AT     = 'expires_at';
     public const DOMAIN         = 'domain';
@@ -146,6 +147,23 @@ interface ValidationResultInterface
      * @return $this
      */
     public function setPlan(?string $plan): self;
+
+    /**
+     * Number of production/IP domain slots the license permits. Informational
+     * only, outside the signed field set — the server alone enforces the limit;
+     * the client shows it so an admin can see how many slots are left.
+     *
+     * 0 = not reported.
+     *
+     * @return int
+     */
+    public function getMaxDomains(): int;
+
+    /**
+     * @param int $maxDomains
+     * @return $this
+     */
+    public function setMaxDomains(int $maxDomains): self;
 
     /**
      * Domains registered to this license. Informational only, outside the
