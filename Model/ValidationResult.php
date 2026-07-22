@@ -157,6 +157,23 @@ class ValidationResult extends DataObject implements ValidationResultInterface
     }
 
     /**
+     * @return string[]
+     */
+    public function getProtectedModules(): array
+    {
+        return (array) ($this->getData(self::PROTECTED_MODULES) ?: []);
+    }
+
+    /**
+     * @param string[] $protectedModules
+     * @return self
+     */
+    public function setProtectedModules(array $protectedModules): self
+    {
+        return $this->setData(self::PROTECTED_MODULES, $protectedModules);
+    }
+
+    /**
      * @return array
      */
     public function getDomains(): array

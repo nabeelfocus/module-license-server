@@ -30,6 +30,7 @@ interface ValidationResultInterface
     public const LICENSE_REVISION = 'license_revision';
     public const PLAN           = 'plan';
     public const MAX_DOMAINS    = 'max_domains';
+    public const PROTECTED_MODULES = 'protected_modules';
     public const DOMAINS        = 'domains';
     public const EXPIRES_AT     = 'expires_at';
     public const DOMAIN         = 'domain';
@@ -164,6 +165,24 @@ interface ValidationResultInterface
      * @return $this
      */
     public function setMaxDomains(int $maxDomains): self;
+
+    /**
+     * Every module Focus sells — the authoritative "this is commercial" list.
+     *
+     * UNLIKE plan/domains/max_domains this IS part of the signed field set. The
+     * client enforces on it, so it must be impossible to shorten or forge: the
+     * declaration files that used to carry this fact live on the customer's own
+     * disk, where deleting one was enough to slip a module past enforcement.
+     *
+     * @return string[]
+     */
+    public function getProtectedModules(): array;
+
+    /**
+     * @param string[] $protectedModules
+     * @return $this
+     */
+    public function setProtectedModules(array $protectedModules): self;
 
     /**
      * Domains registered to this license. Informational only, outside the

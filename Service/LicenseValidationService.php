@@ -55,6 +55,7 @@ class LicenseValidationService implements LicenseValidationInterface
      * @param Random $random
      * @param RequestInterface $request
      * @param Logger $logger
+     * @param CommercialModuleCatalog $commercialModuleCatalog
      */
     public function __construct(
         private readonly LicenseRepositoryInterface $licenseRepository,
@@ -69,7 +70,8 @@ class LicenseValidationService implements LicenseValidationInterface
         private readonly DateTime $dateTime,
         private readonly Random $random,
         private readonly RequestInterface $request,
-        private readonly Logger $logger
+        private readonly Logger $logger,
+        private readonly CommercialModuleCatalog $commercialModuleCatalog
     ) {}
 
     /**
@@ -338,6 +340,7 @@ class LicenseValidationService implements LicenseValidationInterface
                ->setLicenseRevision($license->getLicenseRevision())
                ->setPlan($license->getPlan())
                ->setMaxDomains((int) $license->getMaxDomains())
+               ->setProtectedModules($this->commercialModuleCatalog->getModules())
                ->setDomains($this->buildDomainInfos((int) $license->getLicenseId()))
                ->setDomain($domain)
                ->setCheckAgainIn(self::CHECK_AGAIN_IN)
