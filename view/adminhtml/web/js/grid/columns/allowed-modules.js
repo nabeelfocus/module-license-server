@@ -5,6 +5,17 @@ define([
 ], function (Column, $, modal) {
     'use strict';
 
+    /**
+     * Renders any module-list column as a count badge + preview + "View All"
+     * modal. Column-name agnostic: the field keys it reads (`{index}_count`,
+     * `{index}_preview`, `{index}_more`, `{index}_list`) are derived from the
+     * column's own `index` (its `name="..."` in the listing XML), matching
+     * exactly what Ui\Component\Listing\Column\AllowedModules::prepareDataSource()
+     * computes server-side from that same column name. This lets one column
+     * class and one JS component serve every module-list column across every
+     * grid — the License grid's "module_name" and the Validation Log grid's
+     * "allowed_modules" / "requested_modules" alike — with no per-column code.
+     */
     return Column.extend({
         defaults: {
             bodyTmpl: 'Focus_LicenseServer/grid/columns/allowed-modules'
@@ -15,7 +26,7 @@ define([
          * @returns {Boolean}
          */
         hasModules: function (row) {
-            return (row['module_name_count'] || 0) > 0;
+            return (row[this.index + '_count'] || 0) > 0;
         },
 
         /**
@@ -23,7 +34,7 @@ define([
          * @returns {String} e.g. "12 modules"
          */
         getCountLabel: function (row) {
-            var n = row['module_name_count'] || 0;
+            var n = row[this.index + '_count'] || 0;
 
             return n + (n === 1 ? ' module' : ' modules');
         },
@@ -33,7 +44,7 @@ define([
          * @returns {String}
          */
         getPreview: function (row) {
-            return row['module_name_preview'] || '';
+            return row[this.index + '_preview'] || '';
         },
 
         /**
@@ -41,19 +52,20 @@ define([
          * @returns {String} e.g. "+39 more" (empty when nothing is hidden)
          */
         getMoreLabel: function (row) {
-            var more = row['module_name_more'] || 0;
+            var more = row[this.index + '_more'] || 0;
 
             return more > 0 ? '+' + more + ' more' : '';
         },
 
         /**
-         * Full, readable list in a modal — same UX as the K-System payload popup.
+         * Full, readable list in a modal.
          *
          * @param {Object} row
          */
         showModules: function (row) {
-            var modules = row['module_name_list'] || [],
-                licenseId = row['license_id'] || '',
+            var modules = row[this.index + '_list'] || [],
+                label = this.label ? $.mage.__(this.label) : $.mage.__('Modules'),
+                context = row['license_id'] || row['log_id'] || '',
                 $wrap;
 
             $('#focus-allowed-modules-modal').remove();
@@ -61,7 +73,7 @@ define([
             $wrap = $('<div id="focus-allowed-modules-modal">');
 
             $('<p>').css({ margin: '0 0 12px', color: '#666', fontSize: '13px' })
-                .text(modules.length + ' module(s) covered by this license')
+                .text(modules.length + ' module(s)')
                 .appendTo($wrap);
 
             var $list = $('<div>').css({
@@ -76,7 +88,7 @@ define([
             });
 
             if (!modules.length) {
-                $list.text('No modules assigned to this license.');
+                $list.text('No modules in this list.');
             } else {
                 $.each(modules, function (i, name) {
                     $('<div>').css({
@@ -94,7 +106,7 @@ define([
             $('body').append($wrap);
 
             modal({
-                title: 'Allowed Modules — License #' + licenseId,
+                title: label + (context !== '' ? ' — #' + context : ''),
                 type: 'popup',
                 responsive: true,
                 innerScroll: true,

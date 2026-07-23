@@ -32,6 +32,19 @@ use Focus\LicenseServer\Logger\Logger;
  *
  * Phase 1 ships the full domain logic; HMAC enforcement is wired in Phase 2
  * when the HmacAuthenticator and ResponseSigner services are added.
+ *
+ * WHY THIS MODULE MUST EXIST (architecture review, 2026-07-23): the client
+ * (Focus_Licensing) can only ever VERIFY a signature — it holds no secret
+ * capable of producing one. Everything a signature attests to is decided
+ * here, and only here:
+ *   - which modules a licence covers (allowed_modules, protected_modules)
+ *   - whether the licence is active, suspended, or expired
+ *   - how many production domains it may activate, and which ones have
+ *   - the Ed25519 private key that makes a client trust any of the above
+ * Removing this module would leave the client with a signature scheme and
+ * nothing to sign with — there would be no way to revoke access, distinguish
+ * one customer's entitlement from another's, or issue a licence at all. It is
+ * not legacy scaffolding; it is the system's sole source of authority.
  */
 class LicenseValidationService implements LicenseValidationInterface
 {

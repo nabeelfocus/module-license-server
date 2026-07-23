@@ -94,7 +94,9 @@
             </settings>
         </column>
 
-        <column name="allowed_modules">
+        <column name="allowed_modules"
+                class="Focus\LicenseServer\Ui\Component\Listing\Column\AllowedModules"
+                component="Focus_LicenseServer/js/grid/columns/allowed-modules">
             <settings>
                 <filter>text</filter>
                 <label translate="true">Allowed Modules</label>
@@ -102,7 +104,9 @@
             </settings>
         </column>
 
-        <column name="requested_modules">
+        <column name="requested_modules"
+                class="Focus\LicenseServer\Ui\Component\Listing\Column\AllowedModules"
+                component="Focus_LicenseServer/js/grid/columns/allowed-modules">
             <settings>
                 <filter>text</filter>
                 <label translate="true">Requested Modules</label>
