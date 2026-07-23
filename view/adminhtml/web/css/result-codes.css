@@ -65,3 +65,20 @@
     white-space: nowrap;
 }
 .focus-log-modules-toggle:hover { background: #eceae8; border-color: #948d84; }
+
+/* ── Collapse/expand for the License Status / Domains / Activity sections ── */
+.focus-section-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+.focus-section-toggle {
+    border: 0; background: transparent; cursor: pointer; flex: none;
+    width: 2.4rem; height: 2.4rem; border-radius: 3px; padding: 0;
+    display: grid; place-items: center; color: #757069;
+}
+.focus-section-toggle:hover { background: #f3f2f1; color: #303030; }
+.focus-section-toggle:focus-visible { outline: 2px solid #eb5202; outline-offset: 1px; }
+.focus-section-toggle::before {
+    content: ""; width: 0; height: 0;
+    border-left: 5px solid transparent; border-right: 5px solid transparent;
+    border-top: 6px solid currentColor; transition: transform 0.15s ease;
+}
+.focus-section-toggle[aria-expanded="false"]::before { transform: rotate(-90deg); }
+@media (prefers-reduced-motion: reduce) { .focus-section-toggle::before { transition: none; } }

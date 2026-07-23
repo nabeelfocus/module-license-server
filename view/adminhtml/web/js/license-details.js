@@ -69,5 +69,57 @@ define([
 
             $wrap.trigger('openModal');
         });
+
+        /**
+         * Collapse/expand for the License Status / Registered Domains /
+         * Recent Validation Activity sections. Each title declares which
+         * panel it controls via a sibling [data-role="focus-section-collapsible"]
+         * element, so no per-section wiring is needed here.
+         *
+         * State persists per section (keyed by its data-section attribute) in
+         * localStorage and is re-applied on load, matching the same pattern
+         * used on the customer-facing dashboard.
+         */
+        var STORAGE_PREFIX = 'focus_license_section_collapsed_';
+
+        function setExpanded($toggle, $panel, expanded) {
+            $panel.attr('hidden', expanded ? null : 'hidden');
+            $toggle.attr('aria-expanded', expanded ? 'true' : 'false');
+        }
+
+        $root.find('[data-section]').each(function () {
+            var $title = $(this),
+                sectionId = $title.data('section'),
+                $toggle = $title.find('[data-role="focus-section-toggle"]').first(),
+                $panel = $title.next('[data-role="focus-section-collapsible"]'),
+                collapsed;
+
+            if (!$toggle.length || !$panel.length) {
+                return;
+            }
+
+            try {
+                collapsed = window.localStorage.getItem(STORAGE_PREFIX + sectionId) === '1';
+            } catch (e) {
+                collapsed = false;
+            }
+            setExpanded($toggle, $panel, !collapsed);
+        });
+
+        $root.on('click', '[data-role="focus-section-toggle"]', function () {
+            var $toggle = $(this),
+                $title = $toggle.closest('[data-section]'),
+                $panel = $title.next('[data-role="focus-section-collapsible"]'),
+                sectionId = $title.data('section'),
+                nowExpanded = $toggle.attr('aria-expanded') !== 'true';
+
+            setExpanded($toggle, $panel, nowExpanded);
+
+            try {
+                window.localStorage.setItem(STORAGE_PREFIX + sectionId, nowExpanded ? '0' : '1');
+            } catch (e) {
+                // Private-browsing storage denial is not worth surfacing here.
+            }
+        });
     };
 });

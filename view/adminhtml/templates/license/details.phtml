@@ -11,10 +11,12 @@ $license = $viewModel->getLicense();
 ?>
 <?php if ($license !== null): ?>
 <div class="admin__fieldset-wrapper focus-license-details" style="margin-top: 30px;">
-    <div class="admin__fieldset-wrapper-title">
+    <div class="admin__fieldset-wrapper-title focus-section-title" data-section="status">
         <strong class="title"><?= $escaper->escapeHtml(__('License Status')) ?></strong>
+        <button type="button" class="focus-section-toggle" data-role="focus-section-toggle"
+                aria-expanded="true" aria-label="<?= $escaper->escapeHtmlAttr(__('Collapse')) ?>"></button>
     </div>
-
+    <div data-role="focus-section-collapsible">
     <table class="admin__table-secondary" style="max-width: 640px; margin-bottom: 25px;">
         <tr>
             <th><?= $escaper->escapeHtml(__('Status')) ?></th>
@@ -66,10 +68,14 @@ $license = $viewModel->getLicense();
             <td><?= $escaper->escapeHtml($viewModel->getSigningKeyId() ?: __('Not generated')->render()) ?></td>
         </tr>
     </table>
-
-    <div class="admin__fieldset-wrapper-title">
-        <strong class="title"><?= $escaper->escapeHtml(__('Registered Domains')) ?></strong>
     </div>
+
+    <div class="admin__fieldset-wrapper-title focus-section-title" data-section="domains">
+        <strong class="title"><?= $escaper->escapeHtml(__('Registered Domains')) ?></strong>
+        <button type="button" class="focus-section-toggle" data-role="focus-section-toggle"
+                aria-expanded="true" aria-label="<?= $escaper->escapeHtmlAttr(__('Collapse')) ?>"></button>
+    </div>
+    <div data-role="focus-section-collapsible">
     <?php $domains = $viewModel->getDomains(); ?>
     <?php if (empty($domains)): ?>
         <p><?= $escaper->escapeHtml(__('No domain has activated this license yet.')) ?></p>
@@ -99,10 +105,14 @@ $license = $viewModel->getLicense();
             </tbody>
         </table>
     <?php endif; ?>
-
-    <div class="admin__fieldset-wrapper-title">
-        <strong class="title"><?= $escaper->escapeHtml(__('Recent Validation Activity')) ?></strong>
     </div>
+
+    <div class="admin__fieldset-wrapper-title focus-section-title" data-section="activity">
+        <strong class="title"><?= $escaper->escapeHtml(__('Recent Validation Activity')) ?></strong>
+        <button type="button" class="focus-section-toggle" data-role="focus-section-toggle"
+                aria-expanded="true" aria-label="<?= $escaper->escapeHtmlAttr(__('Collapse')) ?>"></button>
+    </div>
+    <div data-role="focus-section-collapsible">
     <?php $logs = $viewModel->getRecentValidations(); ?>
     <?php if (empty($logs)): ?>
         <p><?= $escaper->escapeHtml(__('No validation requests logged for this license.')) ?></p>
@@ -157,6 +167,7 @@ $license = $viewModel->getLicense();
             </tbody>
         </table>
     <?php endif; ?>
+    </div>
 </div>
 <script type="text/x-magento-init">
     {
