@@ -35,6 +35,8 @@ class SignaturePayload
         'expires_at',
         'check_again_in',
         'issued_at',
+        // appended last, and only when non-empty — see build()
+        'protected_modules',
     ];
 
     /**
@@ -43,6 +45,13 @@ class SignaturePayload
      * allowed_modules MUST be signed: it is the value the client acts on.
      * An unsigned module list could be edited in the client's cached state
      * without breaking the signature.
+     *
+     * protected_modules is appended ONLY when non-empty, and the client omits
+     * it under exactly the same condition. That keeps a payload signed by an
+     * older server verifiable, while still failing closed against tampering:
+     * stripping the list from a cached payload changes the canonical string the
+     * client rebuilds, so the signature no longer matches and the entire cache
+     * is rejected — which restricts every guarded module rather than freeing it.
      */
     public function build(ValidationResultInterface $result): string
     {
@@ -57,6 +66,11 @@ class SignaturePayload
             'check_again_in' => $result->getCheckAgainIn(),
             'issued_at' => $result->getIssuedAt(),
         ];
+
+        $protectedModules = array_map('strval', array_values($result->getProtectedModules()));
+        if ($protectedModules !== []) {
+            $payload['protected_modules'] = $protectedModules;
+        }
 
         return (string) json_encode($payload, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
     }

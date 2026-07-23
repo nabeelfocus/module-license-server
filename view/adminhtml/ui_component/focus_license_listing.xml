@@ -180,8 +180,9 @@
             </settings>
         </column>
 
-        <column name="status">
+        <column name="status" class="Focus\LicenseServer\Ui\Component\Listing\Column\LicenseStatusColumn">
             <settings>
+                <bodyTmpl>ui/grid/cells/html</bodyTmpl>
                 <filter>select</filter>
                 <label translate="true">Status</label>
                 <options class="Focus\LicenseServer\Model\Config\Source\Status"/>

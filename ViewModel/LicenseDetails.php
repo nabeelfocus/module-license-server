@@ -17,6 +17,7 @@ use Focus\LicenseServer\Model\ResultCodeRegistry;
 use Focus\LicenseServer\Service\KeyPairManager;
 use Magento\Framework\App\RequestInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
+use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 
 /**
@@ -38,6 +39,7 @@ class LicenseDetails implements ArgumentInterface
      * @param ValidationLogCollectionFactory $logCollectionFactory
      * @param KeyPairManager $keyPairManager
      * @param ResultCodeRegistry $resultCodeRegistry
+     * @param TimezoneInterface $timezone
      */
     public function __construct(
         private readonly RequestInterface               $request,
@@ -45,7 +47,8 @@ class LicenseDetails implements ArgumentInterface
         private readonly CollectionFactory              $domainCollectionFactory,
         private readonly ValidationLogCollectionFactory $logCollectionFactory,
         private readonly KeyPairManager                 $keyPairManager,
-        private readonly ResultCodeRegistry              $resultCodeRegistry
+        private readonly ResultCodeRegistry              $resultCodeRegistry,
+        private readonly TimezoneInterface               $timezone
     )
     {
     }
@@ -99,6 +102,52 @@ class LicenseDetails implements ArgumentInterface
         }
 
         return $this->license;
+    }
+
+    /**
+     * Colour bucket for the Status badge: ok | critical | warning.
+     *
+     * Active is the only state a merchant should read as "working"; every
+     * other state means a store on this licence is (or will soon be)
+     * restricted, so it reads as critical rather than a neutral grey.
+     * Archived is a deliberate end state rather than a problem, so it gets
+     * the softer warning colour instead of critical.
+     *
+     * @return string
+     */
+    public function getStatusSeverity(): string
+    {
+        $status = (string) ($this->getLicense()?->getStatus() ?? '');
+
+        return match ($status) {
+            LicenseInterface::STATUS_ACTIVE => 'ok',
+            LicenseInterface::STATUS_ARCHIVED => 'warning',
+            default => 'critical',
+        };
+    }
+
+    /**
+     * Render a server-stored UTC datetime string in the admin's own
+     * configured timezone, labelled with the real zone abbreviation (e.g.
+     * "BST") rather than a hard-coded "UTC" — every date on this page was
+     * previously printed as the raw database value.
+     *
+     * @param string|null $utcDateTime
+     * @return string
+     */
+    public function formatDate(?string $utcDateTime): string
+    {
+        if ($utcDateTime === null || $utcDateTime === '') {
+            return '—';
+        }
+
+        try {
+            $date = $this->timezone->date(new \DateTime($utcDateTime, new \DateTimeZone('UTC')));
+        } catch (\Exception) {
+            return '—';
+        }
+
+        return $date->format('j M Y, H:i') . ' ' . $date->format('T');
     }
 
     /**

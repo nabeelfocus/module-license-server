@@ -10,15 +10,21 @@ $viewModel = $block->getData('view_model');
 $license = $viewModel->getLicense();
 ?>
 <?php if ($license !== null): ?>
-<div class="admin__fieldset-wrapper" style="margin-top: 30px;">
-    <div class="admin__fieldset-wrapper-title">
+<div class="admin__fieldset-wrapper focus-license-details" style="margin-top: 30px;">
+    <div class="admin__fieldset-wrapper-title focus-section-title" data-section="status">
         <strong class="title"><?= $escaper->escapeHtml(__('License Status')) ?></strong>
+        <button type="button" class="focus-section-toggle" data-role="focus-section-toggle"
+                aria-expanded="true" aria-label="<?= $escaper->escapeHtmlAttr(__('Collapse')) ?>"></button>
     </div>
-
+    <div data-role="focus-section-collapsible">
     <table class="admin__table-secondary" style="max-width: 640px; margin-bottom: 25px;">
         <tr>
             <th><?= $escaper->escapeHtml(__('Status')) ?></th>
-            <td><strong><?= $escaper->escapeHtml(strtoupper($license->getStatus())) ?></strong></td>
+            <td>
+                <span class="focus-result-badge focus-result-badge--<?= $escaper->escapeHtmlAttr($viewModel->getStatusSeverity()) ?>">
+                    <?= $escaper->escapeHtml(strtoupper($license->getStatus())) ?>
+                </span>
+            </td>
         </tr>
         <tr>
             <th><?= $escaper->escapeHtml(__('Revision')) ?></th>
@@ -49,21 +55,27 @@ $license = $viewModel->getLicense();
         </tr>
         <tr>
             <th><?= $escaper->escapeHtml(__('Last Updated')) ?></th>
-            <td><?= $escaper->escapeHtml((string) $license->getUpdatedAt()) ?></td>
+            <td><?= $escaper->escapeHtml($viewModel->formatDate((string) $license->getUpdatedAt())) ?></td>
         </tr>
         <tr>
             <th><?= $escaper->escapeHtml(__('Last Successful Validation')) ?></th>
-            <td><?= $escaper->escapeHtml($viewModel->getLastSuccessfulValidation() ?? __('Never')->render()) ?></td>
+            <td><?= $escaper->escapeHtml($viewModel->getLastSuccessfulValidation() !== null
+                ? $viewModel->formatDate($viewModel->getLastSuccessfulValidation())
+                : __('Never')->render()) ?></td>
         </tr>
         <tr>
             <th><?= $escaper->escapeHtml(__('Signing Key Version')) ?></th>
             <td><?= $escaper->escapeHtml($viewModel->getSigningKeyId() ?: __('Not generated')->render()) ?></td>
         </tr>
     </table>
-
-    <div class="admin__fieldset-wrapper-title">
-        <strong class="title"><?= $escaper->escapeHtml(__('Registered Domains')) ?></strong>
     </div>
+
+    <div class="admin__fieldset-wrapper-title focus-section-title" data-section="domains">
+        <strong class="title"><?= $escaper->escapeHtml(__('Registered Domains')) ?></strong>
+        <button type="button" class="focus-section-toggle" data-role="focus-section-toggle"
+                aria-expanded="true" aria-label="<?= $escaper->escapeHtmlAttr(__('Collapse')) ?>"></button>
+    </div>
+    <div data-role="focus-section-collapsible">
     <?php $domains = $viewModel->getDomains(); ?>
     <?php if (empty($domains)): ?>
         <p><?= $escaper->escapeHtml(__('No domain has activated this license yet.')) ?></p>
@@ -85,18 +97,22 @@ $license = $viewModel->getLicense();
                         <td><?= $escaper->escapeHtml($domain['domain_normalized']) ?></td>
                         <td><?= $escaper->escapeHtml($domain['domain_type']) ?></td>
                         <td><?= $escaper->escapeHtml($domain['status']) ?></td>
-                        <td><?= $escaper->escapeHtml($domain['activated_at']) ?></td>
-                        <td><?= $escaper->escapeHtml($domain['last_validated_at'] ?? '—') ?></td>
+                        <td><?= $escaper->escapeHtml($viewModel->formatDate($domain['activated_at'] ?? null)) ?></td>
+                        <td><?= $escaper->escapeHtml($viewModel->formatDate($domain['last_validated_at'] ?? null)) ?></td>
                         <td><?= $escaper->escapeHtml($domain['first_ip'] ?? '—') ?></td>
                     </tr>
                 <?php endforeach; ?>
             </tbody>
         </table>
     <?php endif; ?>
-
-    <div class="admin__fieldset-wrapper-title">
-        <strong class="title"><?= $escaper->escapeHtml(__('Recent Validation Activity')) ?></strong>
     </div>
+
+    <div class="admin__fieldset-wrapper-title focus-section-title" data-section="activity">
+        <strong class="title"><?= $escaper->escapeHtml(__('Recent Validation Activity')) ?></strong>
+        <button type="button" class="focus-section-toggle" data-role="focus-section-toggle"
+                aria-expanded="true" aria-label="<?= $escaper->escapeHtmlAttr(__('Collapse')) ?>"></button>
+    </div>
+    <div data-role="focus-section-collapsible">
     <?php $logs = $viewModel->getRecentValidations(); ?>
     <?php if (empty($logs)): ?>
         <p><?= $escaper->escapeHtml(__('No validation requests logged for this license.')) ?></p>
@@ -115,8 +131,14 @@ $license = $viewModel->getLicense();
             </thead>
             <tbody>
                 <?php foreach ($logs as $log): ?>
+                    <?php
+                        $logModules = array_values(array_filter(array_map(
+                            'trim',
+                            explode(',', (string) ($log['allowed_modules'] ?? ''))
+                        )));
+                    ?>
                     <tr>
-                        <td><?= $escaper->escapeHtml($log['created_at']) ?></td>
+                        <td><?= $escaper->escapeHtml($viewModel->formatDate($log['created_at'] ?? null)) ?></td>
                         <td><?= $escaper->escapeHtml($log['action']) ?></td>
                         <td>
                             <?php $resultCode = (string) $log['result_code']; $registry = $viewModel->getResultCodeRegistry(); ?>
@@ -126,7 +148,18 @@ $license = $viewModel->getLicense();
                             </span>
                         </td>
                         <td><?= $escaper->escapeHtml($log['domain_normalized']) ?></td>
-                        <td><?= $escaper->escapeHtml($log['allowed_modules'] ?? '—') ?></td>
+                        <td>
+                            <?php if (empty($logModules)): ?>
+                                &mdash;
+                            <?php else: ?>
+                                <button type="button" class="focus-log-modules-toggle"
+                                        data-role="focus-view-log-modules"
+                                        data-title="<?= $escaper->escapeHtmlAttr(__('Allowed Modules — %1', $viewModel->formatDate($log['created_at'] ?? null))) ?>"
+                                        data-modules="<?= $escaper->escapeHtmlAttr(implode(',', $logModules)) ?>">
+                                    <?= $escaper->escapeHtml(__('%1 module(s)', count($logModules))) ?>
+                                </button>
+                            <?php endif; ?>
+                        </td>
                         <td><?= $escaper->escapeHtml($log['client_revision'] ?? '—') ?></td>
                         <td><?= $escaper->escapeHtml($log['ip'] ?? '—') ?></td>
                     </tr>
@@ -134,5 +167,13 @@ $license = $viewModel->getLicense();
             </tbody>
         </table>
     <?php endif; ?>
+    </div>
 </div>
+<script type="text/x-magento-init">
+    {
+        ".focus-license-details": {
+            "Focus_LicenseServer/js/license-details": {}
+        }
+    }
+</script>
 <?php endif; ?>
