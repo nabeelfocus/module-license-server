@@ -136,6 +136,15 @@ $license = $viewModel->getLicense();
                             'trim',
                             explode(',', (string) ($log['allowed_modules'] ?? ''))
                         )));
+                        $requestedModules = array_values(array_filter(array_map(
+                            'trim',
+                            explode(',', (string) ($log['requested_modules'] ?? ''))
+                        )));
+                        // Licensed but not reported as installed by the store at this
+                        // check — legitimate if the customer just hasn't installed it
+                        // yet, but also how an admin notices the wrong module was
+                        // added to a licence by mistake.
+                        $notInstalled = array_values(array_diff($logModules, $requestedModules));
                     ?>
                     <tr>
                         <td><?= $escaper->escapeHtml($viewModel->formatDate($log['created_at'] ?? null)) ?></td>
@@ -155,8 +164,12 @@ $license = $viewModel->getLicense();
                                 <button type="button" class="focus-log-modules-toggle"
                                         data-role="focus-view-log-modules"
                                         data-title="<?= $escaper->escapeHtmlAttr(__('Allowed Modules — %1', $viewModel->formatDate($log['created_at'] ?? null))) ?>"
-                                        data-modules="<?= $escaper->escapeHtmlAttr(implode(',', $logModules)) ?>">
+                                        data-modules="<?= $escaper->escapeHtmlAttr(implode(',', $logModules)) ?>"
+                                        data-missing="<?= $escaper->escapeHtmlAttr(implode(',', $notInstalled)) ?>">
                                     <?= $escaper->escapeHtml(__('%1 module(s)', count($logModules))) ?>
+                                    <?php if (!empty($notInstalled)): ?>
+                                        <span class="focus-log-modules-warn" title="<?= $escaper->escapeHtmlAttr(__('%1 of these is not reported as installed by the store', count($notInstalled))) ?>">!</span>
+                                    <?php endif; ?>
                                 </button>
                             <?php endif; ?>
                         </td>
