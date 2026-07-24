@@ -65,6 +65,12 @@
     white-space: nowrap;
 }
 .focus-log-modules-toggle:hover { background: #eceae8; border-color: #948d84; }
+.focus-log-modules-warn {
+    display: inline-block; margin-left: 4px; width: 1.4rem; height: 1.4rem;
+    line-height: 1.4rem; text-align: center; border-radius: 50%;
+    background: #fdf0d5; color: #8a5200; font-size: 1.05rem; font-weight: 700;
+    cursor: help;
+}
 
 /* ── Collapse/expand for the License Status / Domains / Activity sections ── */
 .focus-section-title { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }

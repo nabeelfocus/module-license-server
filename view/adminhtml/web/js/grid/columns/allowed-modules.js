@@ -64,6 +64,7 @@ define([
          */
         showModules: function (row) {
             var modules = row[this.index + '_list'] || [],
+                missing = row[this.index + '_missing'] || [],
                 label = this.label ? $.mage.__(this.label) : $.mage.__('Modules'),
                 context = row['license_id'] || row['log_id'] || '',
                 $wrap;
@@ -75,6 +76,12 @@ define([
             $('<p>').css({ margin: '0 0 12px', color: '#666', fontSize: '13px' })
                 .text(modules.length + ' module(s)')
                 .appendTo($wrap);
+
+            if (missing.length) {
+                $('<p>').css({ margin: '0 0 12px', color: '#8a5200', fontSize: '12px' })
+                    .text($.mage.__('%1 licensed but not reported as installed by this store — shown below with a "not installed" tag.').replace('%1', missing.length))
+                    .appendTo($wrap);
+            }
 
             var $list = $('<div>').css({
                 display: 'grid',
@@ -91,14 +98,30 @@ define([
                 $list.text('No modules in this list.');
             } else {
                 $.each(modules, function (i, name) {
-                    $('<div>').css({
-                        fontFamily: 'monospace',
-                        fontSize: '12px',
-                        color: '#303030',
-                        padding: '3px 0',
-                        borderBottom: '1px solid #eceae8',
-                        wordBreak: 'break-all'
-                    }).text(name).appendTo($list);
+                    var isMissing = $.inArray(name, missing) !== -1,
+                        $row = $('<div>').css({
+                            fontFamily: 'monospace',
+                            fontSize: '12px',
+                            color: '#303030',
+                            padding: '3px 0',
+                            borderBottom: '1px solid #eceae8',
+                            wordBreak: 'break-all'
+                        }).text(name);
+
+                    if (isMissing) {
+                        $('<span>').css({
+                            display: 'inline-block',
+                            marginLeft: '6px',
+                            padding: '1px 6px',
+                            borderRadius: '8px',
+                            fontSize: '10px',
+                            fontWeight: 'bold',
+                            background: '#fdf0d5',
+                            color: '#8a5200'
+                        }).text($.mage.__('not installed')).appendTo($row);
+                    }
+
+                    $row.appendTo($list);
                 });
             }
 

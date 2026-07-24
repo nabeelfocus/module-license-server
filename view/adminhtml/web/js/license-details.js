@@ -19,6 +19,7 @@ define([
         $root.on('click', '[data-role="focus-view-log-modules"]', function () {
             var $btn = $(this),
                 modules = ($btn.data('modules') || '').toString().split(',').filter(Boolean),
+                missing = ($btn.data('missing') || '').toString().split(',').filter(Boolean),
                 title = $btn.data('title') || $.mage.__('Allowed Modules'),
                 $wrap;
 
@@ -29,6 +30,12 @@ define([
             $('<p>').css({ margin: '0 0 12px', color: '#666', fontSize: '13px' })
                 .text(modules.length + ' module(s)')
                 .appendTo($wrap);
+
+            if (missing.length) {
+                $('<p>').css({ margin: '0 0 12px', color: '#8a5200', fontSize: '12px' })
+                    .text(missing.length + ' licensed but not reported as installed by this store — shown below with a "not installed" tag.')
+                    .appendTo($wrap);
+            }
 
             var $list = $('<div>').css({
                 display: 'grid',
@@ -42,14 +49,30 @@ define([
             });
 
             $.each(modules, function (i, name) {
-                $('<div>').css({
-                    fontFamily: 'monospace',
-                    fontSize: '12px',
-                    color: '#303030',
-                    padding: '3px 0',
-                    borderBottom: '1px solid #eceae8',
-                    wordBreak: 'break-all'
-                }).text(name).appendTo($list);
+                var isMissing = $.inArray(name, missing) !== -1,
+                    $row = $('<div>').css({
+                        fontFamily: 'monospace',
+                        fontSize: '12px',
+                        color: '#303030',
+                        padding: '3px 0',
+                        borderBottom: '1px solid #eceae8',
+                        wordBreak: 'break-all'
+                    }).text(name);
+
+                if (isMissing) {
+                    $('<span>').css({
+                        display: 'inline-block',
+                        marginLeft: '6px',
+                        padding: '1px 6px',
+                        borderRadius: '8px',
+                        fontSize: '10px',
+                        fontWeight: 'bold',
+                        background: '#fdf0d5',
+                        color: '#8a5200'
+                    }).text('not installed').appendTo($row);
+                }
+
+                $row.appendTo($list);
             });
 
             $list.appendTo($wrap);
