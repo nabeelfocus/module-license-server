@@ -47,7 +47,6 @@ class PurgeValidationLogs
                 'retention_days' => self::RETENTION_DAYS,
             ]);
         } catch (\Exception $e) {
-            // A cron job must swallow its own exceptions or it can stall the group
             $this->logger->error('Focus_LicenseServer: validation log purge failed', [
                 'exception' => $e->getMessage(),
             ]);

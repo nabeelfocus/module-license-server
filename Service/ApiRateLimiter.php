@@ -41,7 +41,7 @@ class ApiRateLimiter
     public function isActivateAllowed(?string $ip): bool
     {
         if ($ip === null || $ip === '') {
-            return true; // cannot key a limit — nginx-level limits still apply
+            return true;
         }
         if ($this->cache->load(self::PREFIX_BLOCK . $this->ipKey($ip)) !== false) {
             return false;

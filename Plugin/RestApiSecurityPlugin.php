@@ -176,7 +176,6 @@ class RestApiSecurityPlugin
             ->setCode($code)
             ->setMessage($message)
             ->setStatus('invalid')
-            // Never echo the client's requested modules back as granted ones
             ->setAllowedModules([])
             ->setDomain($domain)
             ->setCheckAgainIn(86400)

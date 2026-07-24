@@ -46,11 +46,9 @@ class LicenseDataProvider extends AbstractDataProvider
         }
 
         foreach ($this->collection->getItems() as $license) {
-            // Never expose the secret via the data provider
             $row = $license->getData();
             unset($row['secret']);
             
-            // Fetch allowed modules as an array for the multiselect component
             $allowedModules = $license->getResource()->getAllowedModules((int)$license->getLicenseId());
             $row['allowed_modules'] = $allowedModules;
             

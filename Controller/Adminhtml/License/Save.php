@@ -56,7 +56,6 @@ class Save extends Action implements HttpPostActionInterface
                 $license->setStatus(LicenseInterface::STATUS_ACTIVE);
                 $license->setPlan(LicenseInterface::PLAN_YEARLY);
 
-                // Default: expires 1 year from today
                 $license->setExpiresAt(date('Y-m-d H:i:s', strtotime('+1 year')));
             }
 

@@ -12,7 +12,7 @@ namespace Focus\LicenseServer\Service;
 class DomainNormalizerService
 {
     private const STAGING_PATTERNS = [
-        '/^[^.]*staging[^.]*\./i', // staging.*, mcstaging.*, staging2.*, …
+        '/^[^.]*staging[^.]*\./i',
         '/^dev\./i',
         '/^uat\./i',
         '/^test\./i',
@@ -33,21 +33,16 @@ class DomainNormalizerService
     {
         $domain = strtolower(trim($raw));
 
-        // Strip scheme
         $domain = preg_replace('#^https?://#', '', $domain);
 
-        // Strip credentials
         $domain = preg_replace('#^[^@]+@#', '', $domain);
 
-        // Strip path/query/fragment
         $domain = explode('/', $domain)[0];
         $domain = explode('?', $domain)[0];
         $domain = explode('#', $domain)[0];
 
-        // Strip port
         $domain = preg_replace('/:\d+$/', '', $domain);
 
-        // IDN to ASCII (if intl extension available)
         if (function_exists('idn_to_ascii') && preg_match('/[^\x20-\x7E]/', $domain)) {
             $ascii = idn_to_ascii($domain, IDNA_DEFAULT, INTL_IDNA_VARIANT_UTS46);
             if ($ascii !== false) {
@@ -55,10 +50,8 @@ class DomainNormalizerService
             }
         }
 
-        // Strip trailing dot
         $domain = rtrim($domain, '.');
 
-        // Strip leading www. only
         if (str_starts_with($domain, 'www.')) {
             $domain = substr($domain, 4);
         }
@@ -78,7 +71,6 @@ class DomainNormalizerService
             return 'local';
         }
 
-        // RFC-1918 private ranges + loopback
         if (filter_var($normalized, FILTER_VALIDATE_IP)) {
             if (filter_var($normalized, FILTER_VALIDATE_IP, FILTER_FLAG_NO_PRIV_RANGE | FILTER_FLAG_NO_RES_RANGE) === false) {
                 return 'local';
@@ -86,7 +78,6 @@ class DomainNormalizerService
             return 'ip';
         }
 
-        // .local, .test TLDs
         if (preg_match('/\.(local|test|localhost)$/i', $normalized)) {
             return 'local';
         }

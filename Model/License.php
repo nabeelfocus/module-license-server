@@ -241,7 +241,7 @@ class License extends AbstractModel implements LicenseInterface
         }
         $expiresAt = $this->getExpiresAt();
         if ($expiresAt === null) {
-            return true; // perpetual / LIFETIME
+            return true;
         }
         return strtotime($expiresAt) > time();
     }
