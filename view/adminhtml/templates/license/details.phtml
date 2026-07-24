@@ -129,6 +129,7 @@ $license = $viewModel->getLicense();
                     <th><?= $escaper->escapeHtml(__('IP')) ?></th>
                 </tr>
             </thead>
+            <?php $currentAllowed = $viewModel->getCurrentAllowedModulesSet(); ?>
             <tbody>
                 <?php foreach ($logs as $log): ?>
                     <?php
@@ -140,11 +141,14 @@ $license = $viewModel->getLicense();
                             'trim',
                             explode(',', (string) ($log['requested_modules'] ?? ''))
                         )));
-                        // Licensed but not reported as installed by the store at this
-                        // check — legitimate if the customer just hasn't installed it
-                        // yet, but also how an admin notices the wrong module was
-                        // added to a licence by mistake.
                         $notInstalled = array_values(array_diff($logModules, $requestedModules));
+                        $isHistorical = false;
+                        foreach ($notInstalled as $module) {
+                            if (!isset($currentAllowed[$module])) {
+                                $isHistorical = true;
+                                break;
+                            }
+                        }
                     ?>
                     <tr>
                         <td><?= $escaper->escapeHtml($viewModel->formatDate($log['created_at'] ?? null)) ?></td>
@@ -160,6 +164,10 @@ $license = $viewModel->getLicense();
                         <td>
                             <?php if (empty($logModules)): ?>
                                 &mdash;
+                            <?php elseif ($isHistorical): ?>
+                                <span class="focus-log-modules-historical" title="<?= $escaper->escapeHtmlAttr(__('Licence composition has changed since this entry was recorded')) ?>">
+                                    <?= $escaper->escapeHtml(__('Historical entry')) ?>
+                                </span>
                             <?php else: ?>
                                 <button type="button" class="focus-log-modules-toggle"
                                         data-role="focus-view-log-modules"
