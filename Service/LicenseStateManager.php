@@ -27,7 +27,7 @@ class LicenseStateManager implements LicenseStateManagerInterface
         LicenseInterface::STATUS_ACTIVE    => [LicenseInterface::STATUS_SUSPENDED, LicenseInterface::STATUS_EXPIRED, LicenseInterface::STATUS_ARCHIVED],
         LicenseInterface::STATUS_SUSPENDED => [LicenseInterface::STATUS_ACTIVE, LicenseInterface::STATUS_ARCHIVED],
         LicenseInterface::STATUS_EXPIRED   => [LicenseInterface::STATUS_ACTIVE, LicenseInterface::STATUS_ARCHIVED],
-        LicenseInterface::STATUS_ARCHIVED  => [], // terminal
+        LicenseInterface::STATUS_ARCHIVED  => [],
     ];
 
     /**
@@ -128,7 +128,6 @@ class LicenseStateManager implements LicenseStateManagerInterface
             ]);
             $history->save();
         } catch (\Exception $e) {
-            // History write failure must not abort the transition — log and continue
             $this->logger->error('Focus_LicenseServer: failed to write status history row', [
                 'exception'  => $e->getMessage(),
                 'license_id' => $license->getLicenseId(),

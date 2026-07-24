@@ -38,7 +38,7 @@ class Suspend extends Action implements HttpGetActionInterface, HttpPostActionIn
     {
         $redirect   = $this->resultRedirectFactory->create();
         $licenseId  = (int) $this->getRequest()->getParam('license_id');
-        $action     = (string) $this->getRequest()->getParam('action', 'suspend'); // suspend | unsuspend
+        $action     = (string) $this->getRequest()->getParam('action', 'suspend');
         $reason     = (string) $this->getRequest()->getParam('reason', '');
         $adminUser  = $this->_auth->getUser()->getUserName();
 

@@ -83,7 +83,6 @@ class LicenseValidationService implements LicenseValidationInterface
             return $this->errorResult($requestId, ValidationResultInterface::CODE_UNKNOWN_KEY, 'License key not found.', $normalizedDomain);
         }
 
-        // Status checks
         if ($license->getStatus() === LicenseInterface::STATUS_SUSPENDED) {
             $this->writeLog($keyPrefix, $license->getLicenseId(), $modules, [], $normalizedDomain, 'activate', ValidationResultInterface::CODE_SUSPENDED);
             return $this->errorResult($requestId, ValidationResultInterface::CODE_SUSPENDED, 'License is suspended. Contact Focus support.', $normalizedDomain, $license);
@@ -94,14 +93,11 @@ class LicenseValidationService implements LicenseValidationInterface
             return $this->errorResult($requestId, ValidationResultInterface::CODE_UNKNOWN_KEY, 'License is no longer valid.', $normalizedDomain, $license);
         }
 
-        // Covers both status=expired and status=active with a past expires_at
-        // (the nightly cron may not have swept the row yet).
         if ($license->getStatus() === LicenseInterface::STATUS_EXPIRED || !$license->isActive()) {
             $this->writeLog($keyPrefix, $license->getLicenseId(), $modules, [], $normalizedDomain, 'activate', ValidationResultInterface::CODE_EXPIRED);
             return $this->errorResult($requestId, ValidationResultInterface::CODE_EXPIRED, 'License has expired. Please renew.', $normalizedDomain, $license);
         }
 
-        // ── Domain binding ──
         $domainType = $this->domainNormalizer->classify($normalizedDomain);
         $ip         = $this->getClientIp();
         
@@ -113,8 +109,6 @@ class LicenseValidationService implements LicenseValidationInterface
         $hasDomain = $domainModel && $domainModel->getId();
 
         if (!$hasDomain || $domainModel->getData('status') !== 'active') {
-            // New (or previously revoked) domain — enforce max_domains for production/ip only.
-            // local and staging domains never consume a slot.
             if (in_array($domainType, ['production', 'ip'], true)) {
                 $activeSlotsCollection = $this->domainCollectionFactory->create();
                 $activeSlotsCollection->addFieldToFilter('license_id', (int) $license->getLicenseId())
@@ -146,9 +140,6 @@ class LicenseValidationService implements LicenseValidationInterface
                 ]);
                 $newDomain->save();
             } else {
-                // addData() MERGES into the already-loaded model; setData() with
-                // an array argument REPLACES the entire data set (including the
-                // primary key), which turns this save() into a broken INSERT.
                 $domainModel->addData([
                     'status'       => 'active',
                     'revoked_at'   => null,
@@ -158,16 +149,12 @@ class LicenseValidationService implements LicenseValidationInterface
                 $domainModel->save();
             }
         }
-        // Existing active row → idempotent re-activation, return current state.
 
         $allowedModules = $license->getResource()->getAllowedModules((int)$license->getLicenseId());
         $this->writeLog($keyPrefix, $license->getLicenseId(), $modules, $allowedModules, $normalizedDomain, 'activate', ValidationResultInterface::CODE_OK);
 
         $result = $this->successResult($requestId, $license, $normalizedDomain, $allowedModules);
         $result->setDomainType($domainType);
-        // Return secret only on activation so client can store it (decrypted for
-        // transport over TLS; it is encrypted at rest on both sides). The secret
-        // is outside the signed field set, so setting it here keeps the signature valid.
         $result->setSecret($this->secretCipher->decrypt($license->getSecret()));
 
         return $result;
@@ -186,8 +173,6 @@ class LicenseValidationService implements LicenseValidationInterface
         $requestId        = $this->generateRequestId();
         $normalizedDomain = $this->domainNormalizer->normalize($domain);
         $keyPrefix        = substr($licenseKey, 0, 8);
-        // The admin "Test Connection" probe is logged under its own action and
-        // must be read-only — it never stamps last_validated_at.
         $isTest    = $source === 'test_connection';
         $logAction = $isTest ? 'test_connection' : 'validate';
 
@@ -206,7 +191,6 @@ class LicenseValidationService implements LicenseValidationInterface
             return $this->errorResult($requestId, $code, 'License is ' . $license->getStatus() . '.', $normalizedDomain, $license);
         }
 
-        // Domain must have been registered via activate() and still be active
         $domainCollection = $this->domainCollectionFactory->create();
         $domainCollection->addFieldToFilter('license_id', (int) $license->getLicenseId())
                          ->addFieldToFilter('domain_normalized', $normalizedDomain)
@@ -256,15 +240,10 @@ class LicenseValidationService implements LicenseValidationInterface
 
         try {
             $license = $this->licenseRepository->getByKey($licenseKey);
-            // Release the domain slot
             $revokeCollection = $this->domainCollectionFactory->create();
             $revokeCollection->addFieldToFilter('license_id', (int) $license->getLicenseId())
                              ->addFieldToFilter('domain_normalized', $normalizedDomain);
             foreach ($revokeCollection as $revokeModel) {
-                // addData() merges; setData() with an array would wipe the rest
-                // of this already-loaded row (including its primary key) and
-                // turn the save() into a broken INSERT — see the identical fix
-                // in activate() above.
                 $revokeModel->addData([
                     'status'     => 'revoked',
                     'revoked_at' => $this->dateTime->gmtDate('Y-m-d H:i:s')
@@ -273,7 +252,6 @@ class LicenseValidationService implements LicenseValidationInterface
             }
             $this->writeLog($keyPrefix, $license->getLicenseId(), $modules, [], $normalizedDomain, 'deactivate', ValidationResultInterface::CODE_OK);
         } catch (NoSuchEntityException) {
-            // Idempotent — deactivating an unknown key is not an error for the client
             $this->writeLog($keyPrefix, null, $modules, [], $normalizedDomain, 'deactivate', ValidationResultInterface::CODE_OK);
         }
 
@@ -361,7 +339,6 @@ class LicenseValidationService implements LicenseValidationInterface
                 $infos[] = $info;
             }
         } catch (\Exception $e) {
-            // Display data must never break a validation response
             $this->logger->warning('Focus_LicenseServer: could not build domain list', ['exception' => $e->getMessage()]);
         }
 
@@ -465,7 +442,6 @@ class LicenseValidationService implements LicenseValidationInterface
             ]);
             $logModel->save();
         } catch (\Exception $e) {
-            // Log write must never abort the API response
             $this->logger->error('Focus_LicenseServer: validation log write failed', ['exception' => $e->getMessage()]);
         }
     }

@@ -102,8 +102,6 @@ class LicenseRepository implements LicenseRepositoryInterface
                 $license->setSecret((string) $this->secretCipher->encryptIfPlain($secret));
             }
 
-            // The resource model persists the entity AND its allowed-modules
-            // relation (_afterSave) inside one transaction — no direct SQL here.
             $this->resource->save($license);
 
             if ($license->getLicenseId()) {

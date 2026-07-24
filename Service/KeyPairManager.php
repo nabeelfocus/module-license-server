@@ -121,7 +121,6 @@ class KeyPairManager
             throw new LocalizedException(__('Private key must be %1 bytes.', SODIUM_CRYPTO_SIGN_SECRETKEYBYTES));
         }
 
-        // Prove the two halves belong together before trusting them.
         try {
             $probe = 'focus-licensing-key-import-probe';
             $signature = sodium_crypto_sign_detached($probe, $privateKey);
@@ -134,7 +133,6 @@ class KeyPairManager
 
         $this->configWriter->save(self::XML_PATH_KEY_ID, $keyId);
         $this->configWriter->save(self::XML_PATH_PUBLIC_KEY, base64_encode($publicKey));
-        // Re-encrypted with THIS store's crypt key — that is why a raw DB copy fails.
         $this->configWriter->save(
             self::XML_PATH_PRIVATE_KEY,
             $this->encryptor->encrypt(base64_encode($privateKey))

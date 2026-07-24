@@ -23,7 +23,6 @@ class SignaturePayload
         'expires_at',
         'check_again_in',
         'issued_at',
-        // appended last, and only when non-empty — see build()
         'protected_modules',
     ];
 
