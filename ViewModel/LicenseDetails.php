@@ -187,17 +187,4 @@ class LicenseDetails implements ArgumentInterface
     {
         return $this->keyPairManager->getKeyId();
     }
-
-    /**
-     * @return array<string, bool>
-     */
-    public function getCurrentAllowedModulesSet(): array
-    {
-        $license = $this->getLicense();
-        if ($license === null) {
-            return [];
-        }
-
-        return array_flip($license->getAllowedModules());
-    }
 }
