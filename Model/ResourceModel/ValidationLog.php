@@ -11,9 +11,6 @@ namespace Focus\LicenseServer\Model\ResourceModel;
 
 use Magento\Framework\Model\ResourceModel\Db\AbstractDb;
 
-/**
- * ValidationLog resource model — maps to focus_validation_log table.
- */
 class ValidationLog extends AbstractDb
 {
     /**

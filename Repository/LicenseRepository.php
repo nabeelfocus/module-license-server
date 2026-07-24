@@ -23,9 +23,6 @@ use Magento\Framework\Exception\CouldNotSaveException;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Focus\LicenseServer\Logger\Logger;
 
-/**
- * License repository implementation.
- */
 class LicenseRepository implements LicenseRepositoryInterface
 {
     /**

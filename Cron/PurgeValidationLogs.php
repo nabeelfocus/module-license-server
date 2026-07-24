@@ -12,11 +12,6 @@ namespace Focus\LicenseServer\Cron;
 use Focus\LicenseServer\Model\ResourceModel\ValidationLog\CollectionFactory as ValidationLogCollectionFactory;
 use Focus\LicenseServer\Logger\Logger;
 
-/**
- * Weekly cron: purge validation log rows older than the retention window.
- * The log is the highest-growth table in the system; without retention it
- * grows unbounded.
- */
 class PurgeValidationLogs
 {
     /** Retention window in days */

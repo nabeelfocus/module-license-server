@@ -14,19 +14,6 @@ use Focus\LicenseServer\Model\ResourceModel\LicenseModule\CollectionFactory as L
 use Magento\Framework\Data\OptionSourceInterface;
 use Magento\Framework\Module\ModuleListInterface;
 
-/**
- * Options for the "Allowed Modules" multiselect on the license form.
- *
- * Union of:
- *   1. Focus_* modules installed on THIS (license server) instance, and
- *   2. every module name ever assigned to any license (focus_license_module).
- *
- * (2) matters in production: a dedicated license server does not have the
- * customers' commercial modules installed, and a multiselect that omits an
- * assigned name would silently drop it from the form — re-saving the license
- * would then delete the assignment. Brand-new module names enter the pool
- * through the "Additional Module Names" field on the license form.
- */
 class Modules implements OptionSourceInterface
 {
     private const EXCLUDED_MODULES = [

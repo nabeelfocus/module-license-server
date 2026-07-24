@@ -11,12 +11,6 @@ namespace Focus\LicenseServer\Api;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
 
-/**
- * Admin-facing license lifecycle operations.
- *
- * All methods go through LicenseStateManagerInterface internally,
- * ensuring audit history rows are always written.
- */
 interface LicenseManagementInterface
 {
     /**

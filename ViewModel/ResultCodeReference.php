@@ -12,10 +12,6 @@ namespace Focus\LicenseServer\ViewModel;
 use Focus\LicenseServer\Model\ResultCodeRegistry;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 
-/**
- * Exposes the full result-code registry to the "Result Code Reference"
- * panel on the validation log grid page.
- */
 class ResultCodeReference implements ArgumentInterface
 {
     /**

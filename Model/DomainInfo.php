@@ -12,9 +12,6 @@ namespace Focus\LicenseServer\Model;
 use Focus\LicenseServer\Api\Data\DomainInfoInterface;
 use Magento\Framework\DataObject;
 
-/**
- * Informational domain entry in validation responses (display-only).
- */
 class DomainInfo extends DataObject implements DomainInfoInterface
 {
     /**

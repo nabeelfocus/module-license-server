@@ -11,19 +11,6 @@ namespace Focus\LicenseServer\Api;
 
 use Focus\LicenseServer\Api\Data\LicenseInterface;
 
-/**
- * The ONLY authorised way to change a license status.
- *
- * Enforces the allowed-transition map, writes a status history audit row,
- * and dispatches the focus_license_status_changed event.
- *
- * Allowed transitions:
- *   active    → suspended | expired | archived
- *   suspended → active    | archived
- *   expired   → active    (on renew)
- *   expired   → archived
- *   archived  → (none — terminal state)
- */
 interface LicenseStateManagerInterface
 {
     /**

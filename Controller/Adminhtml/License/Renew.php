@@ -16,10 +16,6 @@ use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\Exception\LocalizedException;
 
-/**
- * Renew a license by +1 year (or specified years param).
- * GET is allowed because the grid actions column navigates via location.href.
- */
 class Renew extends Action implements HttpGetActionInterface, HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';

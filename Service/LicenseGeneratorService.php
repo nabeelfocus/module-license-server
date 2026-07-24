@@ -9,15 +9,6 @@ declare(strict_types=1);
 
 namespace Focus\LicenseServer\Service;
 
-/**
- * Generates cryptographically secure license keys and per-license HMAC secrets.
- *
- * License Key format : UUID v4 (RFC 4122) — 36 chars, e.g. 550e8400-e29b-41d4-a716-446655440000
- * HMAC Secret format  : 256-bit (32 bytes) random, returned as 64-char lowercase hex
- *
- * Keys are generated using random_bytes() which reads from the OS CSPRNG.
- * Never derive keys from customer name, module name, date, or any predictable value.
- */
 class LicenseGeneratorService
 {
     /**

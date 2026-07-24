@@ -14,9 +14,6 @@ use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\View\Result\PageFactory;
 
-/**
- * Focus License Server — admin license grid (System > Focus Licensing > Licenses)
- */
 class Index extends Action implements HttpGetActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses';

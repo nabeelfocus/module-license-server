@@ -12,14 +12,6 @@ namespace Focus\LicenseServer\Service;
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
 use Focus\LicenseServer\Logger\Logger;
 
-/**
- * Signs every ValidationResult with the server's Ed25519 private key.
- *
- * The client verifies the signature against the public key bundled in
- * Focus_Licensing. This is what makes a "fake license server" (hosts-file /
- * DNS redirect returning {"success":true}) useless: the fake cannot produce
- * a valid signature, and the client refuses unsigned state.
- */
 class ResponseSigner
 {
     private ?string $privateKey = null;

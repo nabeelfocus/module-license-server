@@ -19,20 +19,6 @@ use Magento\Framework\Math\Random;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Magento\Framework\Webapi\Rest\Request as RestRequest;
 
-/**
- * REST-layer security for the license API. Registered ONLY in
- * etc/webapi_rest/di.xml so it wraps real HTTP calls:
- *
- *   - activate    : IP rate limiting + brute-force penalty on unknown keys
- *   - validate    : HMAC request-signature enforcement
- *   - deactivate  : HMAC enforcement
- *   - renew       : HMAC enforcement
- *
- * Direct PHP calls (admin controllers, cron, the test harness) are not
- * intercepted — they are already inside the trust boundary and carry no
- * HTTP headers to verify. Keeping enforcement out of the service keeps the
- * domain logic pure and independently testable.
- */
 class RestApiSecurityPlugin
 {
     /**

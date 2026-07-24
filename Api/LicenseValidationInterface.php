@@ -11,21 +11,6 @@ namespace Focus\LicenseServer\Api;
 
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
 
-/**
- * Machine-facing license API consumed by the Focus_Licensing client module.
- *
- * Authentication model:
- *   activate()   — authenticated by license key possession only (bootstrap call).
- *                  Rate-limited strictly. Returns HMAC secret once on success.
- *   validate()   — requires HMAC request signing headers:
- *                    X-Focus-Key, X-Focus-Timestamp, X-Focus-Nonce, X-Focus-Signature
- *                  Signature = HMAC-SHA256(secret, "METHOD|PATH|timestamp|nonce|sha256(body)")
- *   deactivate() — requires HMAC signing (same as validate).
- *   renew()      — requires HMAC signing; called by client on manual renewal confirmation.
- *
- * Methods never throw for business outcomes — every outcome is expressed as a
- * ValidationResult with a machine code, so callers have one uniform contract.
- */
 interface LicenseValidationInterface
 {
     /**

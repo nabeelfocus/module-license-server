@@ -17,14 +17,6 @@ use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Ui\Component\MassAction\Filter;
 
-/**
- * Bulk suspend/unsuspend selected licenses from the grid massaction toolbar.
- *
- * Each row goes through LicenseStateManagerInterface (via LicenseManagementInterface),
- * exactly like the single-row Suspend controller — so audit history is written for
- * every transition. A row whose current status cannot legally reach the target status
- * (e.g. an archived license) is skipped rather than aborting the whole batch.
- */
 class MassStatus extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';

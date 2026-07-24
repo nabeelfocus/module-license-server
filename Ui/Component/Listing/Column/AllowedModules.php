@@ -13,23 +13,6 @@ use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 
-/**
- * Renders a module-list column as a compact summary (count + first few names)
- * with a "View All" link that opens the complete list in a modal.
- *
- * A license can cover 40+ modules; printing them all in the cell destroys the
- * grid layout, so the full list lives in the popup instead.
- *
- * The `allowed_modules` column specifically is also cross-checked against its
- * sibling `requested_modules` column on the same row, and any module present
- * in "allowed" but absent from "requested" is flagged in `allowed_modules_missing`
- * — surfaced by the modal as "not installed". A licence can legitimately cover
- * a module the store hasn't installed yet, but an admin who accidentally added
- * the wrong module to a licence otherwise has no way to notice that from the
- * allowed list alone. Fixed to this one column name rather than a configurable
- * comparison field: it is the only pairing that exists today, and it needs no
- * XML wiring to work.
- */
 class AllowedModules extends Column
 {
     /** How many module names to show inline before collapsing into "+N more" */

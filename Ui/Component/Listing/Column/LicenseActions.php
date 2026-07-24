@@ -14,9 +14,6 @@ use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 
-/**
- * Actions column for the license grid: Edit | Renew | Suspend | Archive
- */
 class LicenseActions extends Column
 {
     /**

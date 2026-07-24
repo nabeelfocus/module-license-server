@@ -17,14 +17,6 @@ use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Ui\Component\MassAction\Filter;
 
-/**
- * Bulk-archive selected licenses from the grid massaction toolbar.
- *
- * "Delete" in the UI maps to the same soft-delete (archive) behaviour as the
- * single-row Delete controller — licenses are never hard-deleted so the
- * status-history audit trail (focus_license_status_history) is preserved.
- * A license already archived has nowhere left to transition to and is skipped.
- */
 class MassDelete extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';

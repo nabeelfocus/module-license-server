@@ -17,21 +17,6 @@ use Magento\Framework\Exception\LocalizedException;
 use Focus\LicenseServer\Model\StatusHistoryFactory;
 use Focus\LicenseServer\Logger\Logger;
 
-/**
- * Enforces the license state machine.
- *
- * Allowed transitions:
- *   active    → suspended | expired | archived
- *   suspended → active    | archived
- *   expired   → active    | archived
- *   archived  → (none — terminal)
- *
- * Every transition:
- *   1. Validates the transition is permitted.
- *   2. Updates the license status.
- *   3. Appends a row to focus_license_status_history.
- *   4. Fires the focus_license_status_changed event.
- */
 class LicenseStateManager implements LicenseStateManagerInterface
 {
     /**

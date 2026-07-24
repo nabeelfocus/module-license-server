@@ -11,16 +11,6 @@ namespace Focus\LicenseServer\Model\ResourceModel\License;
 
 use Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult;
 
-/**
- * Grid collection for focus_license_listing.
- *
- * Selects explicit columns so the encrypted per-license HMAC secret is never
- * serialized into the grid JSON payload.
- *
- * module_name is aggregated from focus_license_module (the one-to-many table
- * that owns the allowed-modules relation) — the legacy focus_license.module_name
- * column is dead and stays empty for licenses created after the migration.
- */
 class GridCollection extends SearchResult
 {
     /**

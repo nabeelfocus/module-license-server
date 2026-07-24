@@ -14,18 +14,6 @@ use Magento\Framework\App\CacheInterface;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Webapi\Rest\Request as RestRequest;
 
-/**
- * Verifies the HMAC request signature on validated / deactivate / renew calls.
- *
- * Required headers:
- *   X-Focus-Timestamp: unix time, +/- 300s of server time
- *   X-Focus-Nonce: random hex, single-use within the timestamp window
- *   X-Focus-Signature: HMAC-SHA256(secret, "METHOD|action|timestamp|nonce|sha256(body)")
- *
- * The per-license secret is issued once by activate() (key-only bootstrap call)
- * and is known to both sides only. The "action" component prevents replaying a
- * signed validated request against the deactivated endpoint.
- */
 class HmacAuthenticator
 {
     /** Accepted clock skew in seconds */

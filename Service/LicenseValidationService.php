@@ -21,31 +21,6 @@ use Magento\Framework\Math\Random;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 use Focus\LicenseServer\Logger\Logger;
 
-/**
- * Implements the four machine-facing license API endpoints.
- *
- * Security model (Phase 2 full implementation):
- *   - activate()   : authenticated by license key only. Rate limited.
- *   - validate()   : requires HMAC-SHA256 headers (X-Focus-Key, X-Focus-Timestamp, X-Focus-Nonce, X-Focus-Signature).
- *   - deactivate() : requires HMAC headers.
- *   - renew()      : requires HMAC headers.
- *
- * Phase 1 ships the full domain logic; HMAC enforcement is wired in Phase 2
- * when the HmacAuthenticator and ResponseSigner services are added.
- *
- * WHY THIS MODULE MUST EXIST (architecture review, 2026-07-23): the client
- * (Focus_Licensing) can only ever VERIFY a signature — it holds no secret
- * capable of producing one. Everything a signature attests to is decided
- * here, and only here:
- *   - which modules a licence covers (allowed_modules, protected_modules)
- *   - whether the licence is active, suspended, or expired
- *   - how many production domains it may activate, and which ones have
- *   - the Ed25519 private key that makes a client trust any of the above
- * Removing this module would leave the client with a signature scheme and
- * nothing to sign with — there would be no way to revoke access, distinguish
- * one customer's entitlement from another's, or issue a licence at all. It is
- * not legacy scaffolding; it is the system's sole source of authority.
- */
 class LicenseValidationService implements LicenseValidationInterface
 {
     /** Revalidation interval in seconds (24 hours) */

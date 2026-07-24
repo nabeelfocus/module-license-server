@@ -15,14 +15,6 @@ use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Ui\Component\MassAction\Filter;
 
-/**
- * Bulk-delete selected validation log rows from the grid massaction toolbar.
- *
- * Unlike license records, validation logs have no audit-trail requirement —
- * the weekly PurgeValidationLogs cron already hard-deletes rows past the
- * retention window, so an admin-triggered hard delete here is consistent
- * with that existing precedent.
- */
 class MassDelete extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::logs';

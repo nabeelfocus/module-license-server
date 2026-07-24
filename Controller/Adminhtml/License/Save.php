@@ -18,13 +18,6 @@ use Magento\Backend\App\Action\Context;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\Exception\LocalizedException;
 
-/**
- * Save a new or existing license.
- *
- * On create: auto-generates the license key and HMAC secret.
- * On update: only editable fields (licensee name/email, module, plan, max_domains, notes, expiry) are persisted.
- * Status is never changed here — use renew/suspend actions.
- */
 class Save extends Action implements HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';

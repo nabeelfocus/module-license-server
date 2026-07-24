@@ -13,12 +13,6 @@ use Focus\LicenseServer\Api\Data\LicenseInterface;
 use Focus\LicenseServer\Api\Data\LicenseSearchResultsInterface;
 use Magento\Framework\Api\SearchCriteriaInterface;
 
-/**
- * License repository.
- *
- * Licenses are never hard-deleted. Use LicenseStateManagerInterface::transition()
- * to archive a license, and LicenseManagementInterface::suspend() to suspend it.
- */
 interface LicenseRepositoryInterface
 {
     /**

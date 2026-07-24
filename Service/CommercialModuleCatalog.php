@@ -12,18 +12,6 @@ namespace Focus\LicenseServer\Service;
 use Focus\LicenseServer\Logger\Logger;
 use Focus\LicenseServer\Model\ResourceModel\LicenseModule\CollectionFactory as LicenseModuleCollectionFactory;
 
-/**
- * The authoritative list of modules Focus sells.
- *
- * The client cannot be trusted to know which of its modules are commercial —
- * that declaration lives in files on the customer's own disk, and deleting one
- * used to be enough to slip a module past enforcement. This list is built
- * server-side and travels inside the Ed25519-signed payload, so a customer can
- * neither shorten it nor forge it.
- *
- * Source of truth: every distinct module name that appears on any licence.
- * A module Focus has sold to somebody is, by definition, commercial.
- */
 class CommercialModuleCatalog
 {
     /** @var string[]|null */
@@ -40,10 +28,7 @@ class CommercialModuleCatalog
 
     /**
      * Every module name known to be commercial, sorted and de-duplicated.
-     *
-     * Fails soft: an empty list means the client falls back to its own
-     * namespace rule, which is the safer direction — never an exception that
-     * would break a validation request.
+     * Fails soft (empty array) rather than throwing on a validation request.
      *
      * @return string[]
      */

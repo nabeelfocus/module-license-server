@@ -17,10 +17,6 @@ use Magento\Framework\App\Action\HttpGetActionInterface;
 use Magento\Framework\App\Action\HttpPostActionInterface;
 use Magento\Framework\Exception\LocalizedException;
 
-/**
- * Archive (soft-delete) a license. Non-reversible via the UI.
- * GET is allowed because the grid actions column navigates via location.href.
- */
 class Delete extends Action implements HttpGetActionInterface, HttpPostActionInterface
 {
     public const ADMIN_RESOURCE = 'Focus_LicenseServer::licenses_manage';

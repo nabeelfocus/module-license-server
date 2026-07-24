@@ -16,17 +16,6 @@ use Magento\Framework\App\Config\Storage\WriterInterface;
 use Magento\Framework\Encryption\EncryptorInterface;
 use Magento\Framework\Exception\LocalizedException;
 
-/**
- * Manages the Ed25519 key pair used to sign every API response.
- *
- * - Private key: stored encrypted (store crypt key) in core_config_data.
- * - Public key: plain in config; embedded verbatim into the client module's
- *   ServerKeyring so client stores can verify responses offline.
- * - key_id: versioned identifier sent with every response, enabling future
- *   key rotation (client bundles current + next public key).
- *
- * Generate via: bin/magento focus:license:generate-keys
- */
 class KeyPairManager
 {
     public const XML_PATH_KEY_ID = 'focus_license/security/signing_key_id';
