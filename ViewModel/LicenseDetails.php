@@ -20,10 +20,6 @@ use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Stdlib\DateTime\TimezoneInterface;
 use Magento\Framework\View\Element\Block\ArgumentInterface;
 
-/**
- * View the model for the read-only "License Status" panel on the license edit page:
- * revision, registered domains, last validation activity, signing a key version.
- */
 class LicenseDetails implements ArgumentInterface
 {
     private const RECENT_LOG_LIMIT = 10;
@@ -107,12 +103,6 @@ class LicenseDetails implements ArgumentInterface
     /**
      * Colour bucket for the Status badge: ok | critical | warning.
      *
-     * Active is the only state a merchant should read as "working"; every
-     * other state means a store on this licence is (or will soon be)
-     * restricted, so it reads as critical rather than a neutral grey.
-     * Archived is a deliberate end state rather than a problem, so it gets
-     * the softer warning colour instead of critical.
-     *
      * @return string
      */
     public function getStatusSeverity(): string
@@ -127,10 +117,7 @@ class LicenseDetails implements ArgumentInterface
     }
 
     /**
-     * Render a server-stored UTC datetime string in the admin's own
-     * configured timezone, labelled with the real zone abbreviation (e.g.
-     * "BST") rather than a hard-coded "UTC" — every date on this page was
-     * previously printed as the raw database value.
+     * Render a stored UTC datetime in the admin's own timezone.
      *
      * @param string|null $utcDateTime
      * @return string

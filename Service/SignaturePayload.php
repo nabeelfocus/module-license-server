@@ -11,18 +11,6 @@ namespace Focus\LicenseServer\Service;
 
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
 
-/**
- * Builds the canonical byte string that gets signed / verified.
- *
- * CONTRACT: the field list and canonicalization below are mirrored in the
- * client module (Focus\Licensing\Service\SignatureVerifier). Any change here
- * is a breaking wire change — bump the key_id and ship a new client.
- *
- * Deliberately excluded from the signature:
- *   - message   (server may reword human text freely)
- *   - secret    (transported once over TLS, never part of signed state)
- *   - signature / key_id / request_id (metadata about the signature itself)
- */
 class SignaturePayload
 {
     public const SIGNED_FIELDS = [
@@ -40,18 +28,9 @@ class SignaturePayload
     ];
 
     /**
-     * Canonical JSON over the signed fields (fixed order, fixed encoding).
-     *
-     * allowed_modules MUST be signed: it is the value the client acts on.
-     * An unsigned module list could be edited in the client's cached state
-     * without breaking the signature.
-     *
-     * protected_modules is appended ONLY when non-empty, and the client omits
-     * it under exactly the same condition. That keeps a payload signed by an
-     * older server verifiable, while still failing closed against tampering:
-     * stripping the list from a cached payload changes the canonical string the
-     * client rebuilds, so the signature no longer matches and the entire cache
-     * is rejected — which restricts every guarded module rather than freeing it.
+     * Canonical JSON over the signed fields. protected_modules is appended
+     * only when non-empty (client mirrors the same condition), so old
+     * payloads still verify while tampering still fails closed.
      */
     public function build(ValidationResultInterface $result): string
     {

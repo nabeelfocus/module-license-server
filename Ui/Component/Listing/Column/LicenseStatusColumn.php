@@ -14,12 +14,6 @@ use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 
-/**
- * Renders the license status value as a colour-coded badge, matching the
- * treatment already used for result codes: green = active, red = suspended
- * or expired (a store on that licence is or will soon be restricted),
- * amber = archived (a deliberate end state, not a problem).
- */
 class LicenseStatusColumn extends Column
 {
     /**

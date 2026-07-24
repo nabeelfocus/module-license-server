@@ -13,9 +13,6 @@ use Focus\LicenseServer\Model\License;
 use Focus\LicenseServer\Model\ResourceModel\License as LicenseResource;
 use Magento\Framework\Model\ResourceModel\Db\Collection\AbstractCollection;
 
-/**
- * License collection.
- */
 class Collection extends AbstractCollection
 {
     /**

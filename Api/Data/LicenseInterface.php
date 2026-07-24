@@ -9,12 +9,6 @@ declare(strict_types=1);
 
 namespace Focus\LicenseServer\Api\Data;
 
-/**
- * License entity data contract.
- *
- * One license = one module_name on one or more domains.
- * Status transitions must go through LicenseStateManagerInterface — never call setStatus() directly.
- */
 interface LicenseInterface
 {
     public const LICENSE_ID     = 'license_id';

@@ -11,9 +11,6 @@ namespace Focus\LicenseServer\Model\Config\Source;
 
 use Magento\Framework\Data\OptionSourceInterface;
 
-/**
- * Log action dropdown for the validation log grid filter.
- */
 class LogAction implements OptionSourceInterface
 {
     /**

@@ -12,9 +12,6 @@ namespace Focus\LicenseServer\Logger;
 use Magento\Framework\Logger\Handler\Base;
 use Monolog\Logger;
 
-/**
- * Writes the Focus_LicenseServer channel to var/log/focus_license_server.log.
- */
 class Handler extends Base
 {
     /**

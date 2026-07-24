@@ -12,9 +12,6 @@ namespace Focus\LicenseServer\Model\ResourceModel;
 use Magento\Framework\Model\AbstractModel;
 use Magento\Framework\Model\ResourceModel\Db\AbstractDb;
 
-/**
- * License resource model — maps to focus_license table.
- */
 class License extends AbstractDb
 {
     private \Focus\LicenseServer\Model\LicenseModuleFactory $licenseModuleFactory;

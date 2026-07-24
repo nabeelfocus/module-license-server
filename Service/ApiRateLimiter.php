@@ -11,15 +11,6 @@ namespace Focus\LicenseServer\Service;
 
 use Magento\Framework\App\CacheInterface;
 
-/**
- * Cache-backed rate limiting for the license REST API.
- *
- * Two protections:
- *  1. Brute force: repeated unknown-key results from one IP earn an
- *     escalating block (key guessing / scanning).
- *  2. Flood: activate() calls per IP are capped per window — a legitimate
- *     client activates once, not hundreds of times a minute.
- */
 class ApiRateLimiter
 {
     private const PREFIX_BLOCK = 'focus_license_rl_block_';

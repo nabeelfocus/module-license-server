@@ -9,26 +9,6 @@ declare(strict_types=1);
 
 namespace Focus\LicenseServer\Service;
 
-/**
- * Normalises a raw domain string to a canonical form used for all DB lookups.
- *
- * Normalisation contract (identical implementation must exist in Focus_Licensing client):
- *   1. Lowercase
- *   2. Trim whitespace
- *   3. Strip scheme (https?://)
- *   4. Strip credentials (user:pass@)
- *   5. Strip port (:8080)
- *   6. Strip path, query, fragment
- *   7. IDN to ASCII (punycode)
- *   8. Strip trailing dot
- *   9. Strip leading "www." only — other subdomains are preserved
- *
- * Classification (for domain_type column):
- *   local      : localhost, *.local, *.test, RFC-1918 IPs, loopback
- *   staging    : staging.*, dev.*, uat.*, *.ngrok.io, *.loca.lt
- *   ip         : public IP address
- *   production : everything else
- */
 class DomainNormalizerService
 {
     private const STAGING_PATTERNS = [

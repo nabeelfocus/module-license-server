@@ -16,17 +16,6 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-/**
- * bin/magento focus:license:import-keys --key-id=... --public-key=... --private-key=...
- *
- * Installs an EXISTING signing identity on this instance. Use this when moving
- * the license server to its permanent production home (or when rebuilding it),
- * so every already-deployed client keeps validating — their bundled public key
- * stays correct because the identity did not change.
- *
- * The key pair is verified with a sign/verify round-trip before being stored,
- * and the private key is re-encrypted with this store's crypt key.
- */
 class ImportKeysCommand extends Command
 {
     /**

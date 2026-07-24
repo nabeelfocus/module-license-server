@@ -11,19 +11,6 @@ namespace Focus\LicenseServer\Model;
 
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
 
-/**
- * Single source of truth for every result code the validation API can return
- * (OK plus every BL-xxxx error). Used to:
- *
- *   - populate the "Result Code" filter dropdown on the validation log grid
- *     (Model\Config\Source\ResultCode)
- *   - render a human label + full explanation next to any code shown in the
- *     admin UI (log grid, license edit page "Recent Validation Activity")
- *   - print the full reference table on the validation log grid page
- *
- * Add a new BL-xxxx code here whenever one is introduced in
- * ValidationResultInterface — this is the only place the mapping lives.
- */
 class ResultCodeRegistry
 {
     public const SEVERITY_OK       = 'ok';

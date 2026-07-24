@@ -16,13 +16,6 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-/**
- * bin/magento focus:license:generate-keys [--force]
- *
- * Generates the Ed25519 response-signing key pair. The printed public key must
- * be embedded in the client module (Focus\Licensing\Model\ServerKeyring) before
- * distributing it to stores.
- */
 class GenerateKeysCommand extends Command
 {
     /**

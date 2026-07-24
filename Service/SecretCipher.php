@@ -11,13 +11,6 @@ namespace Focus\LicenseServer\Service;
 
 use Magento\Framework\Encryption\EncryptorInterface;
 
-/**
- * Encrypts per-license HMAC secrets at rest with the store's crypt key.
- *
- * Values are stored in the standard Magento envelope format ("keyN:cipherN:payload"),
- * detected by pattern so plain legacy values keep working and get re-encrypted on
- * the next save.
- */
 class SecretCipher
 {
     /** Magento encryptor envelope: "<key_version>:<cipher_version>:<base64>" */

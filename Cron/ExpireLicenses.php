@@ -14,12 +14,6 @@ use Focus\LicenseServer\Api\LicenseStateManagerInterface;
 use Focus\LicenseServer\Model\ResourceModel\License\CollectionFactory;
 use Focus\LicenseServer\Logger\Logger;
 
-/**
- * Daily cron: transition active-but-expired licenses to status=expired.
- *
- * Schedule: once per day at 00:05 UTC (configurable in crontab.xml).
- * Processes in batches of 100 to avoid memory issues on large datasets.
- */
 class ExpireLicenses
 {
     private const BATCH_SIZE = 100;

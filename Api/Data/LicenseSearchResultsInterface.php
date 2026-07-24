@@ -11,9 +11,6 @@ namespace Focus\LicenseServer\Api\Data;
 
 use Magento\Framework\Api\SearchResultsInterface;
 
-/**
- * Search results for license grid and API listing.
- */
 interface LicenseSearchResultsInterface extends SearchResultsInterface
 {
     /**

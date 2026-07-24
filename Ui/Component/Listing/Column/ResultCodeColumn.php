@@ -14,15 +14,6 @@ use Magento\Framework\View\Element\UiComponent\ContextInterface;
 use Magento\Framework\View\Element\UiComponentFactory;
 use Magento\Ui\Component\Listing\Columns\Column;
 
-/**
- * Renders the raw result_code value (e.g. "BL-4032") as a colour-coded badge
- * showing the code and its short label, with the full explanation available
- * as a native browser tooltip (title attribute) on hover — no extra
- * JavaScript required. Colours: green = OK, amber = warning, red = critical.
- *
- * Requires <bodyTmpl>ui/grid/cells/html</bodyTmpl> on the column in the
- * listing XML so the grid renders this as HTML rather than escaped text.
- */
 class ResultCodeColumn extends Column
 {
     /**

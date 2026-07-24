@@ -9,16 +9,6 @@ declare(strict_types=1);
 
 namespace Focus\LicenseServer\Api\Data;
 
-/**
- * Signed response payload returned by all license API operations.
- *
- * The client verifies the "signature" field (over the canonicalised payload)
- * against the Focus public key bundled inside Focus_Licensing before trusting
- * any value in this DTO.
- *
- * Error codes are prefixed "BL-" (Focus Licensing). The client branches on codes,
- * not on message strings — messages are human-readable and may change.
- */
 interface ValidationResultInterface
 {
     /* Field name constants */

@@ -12,9 +12,6 @@ namespace Focus\LicenseServer\Ui\DataProvider;
 use Focus\LicenseServer\Model\ResourceModel\License\CollectionFactory;
 use Magento\Ui\DataProvider\AbstractDataProvider;
 
-/**
- * Data provider for the license admin grid and form.
- */
 class LicenseDataProvider extends AbstractDataProvider
 {
     private array $loadedData = [];

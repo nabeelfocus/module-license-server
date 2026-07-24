@@ -17,10 +17,6 @@ use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\Exception\NoSuchEntityException;
 use Magento\Framework\Stdlib\DateTime\DateTime;
 
-/**
- * License renewal, suspension, and archiving operations.
- * All state changes go through LicenseStateManagerInterface to guarantee audit history.
- */
 class LicenseManagementService implements LicenseManagementInterface
 {
     /**

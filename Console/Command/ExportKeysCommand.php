@@ -16,20 +16,6 @@ use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 
-/**
- * bin/magento focus:license:export-keys [--yes]
- *
- * Prints the signing identity (key_id + public + private key) so it can be
- * moved ONCE to the machine that will actually issue licenses, and stored in a
- * password manager as the master backup.
- *
- * The private key cannot be moved by copying the database row: it is encrypted
- * with each store's own crypt key. This command emits the decrypted value so
- * the import command can re-encrypt it on the target.
- *
- * SECURITY: whoever holds the private key can mint licenses for every
- * customer. Never paste it into a ticket, chat or CI log.
- */
 class ExportKeysCommand extends Command
 {
     /**

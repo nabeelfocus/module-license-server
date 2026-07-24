@@ -11,13 +11,6 @@ namespace Focus\LicenseServer\Model\ResourceModel\ValidationLog;
 
 use Magento\Framework\View\Element\UiComponent\DataProvider\SearchResult;
 
-/**
- * Grid collection for focus_validation_log_listing.
- *
- * Left-joins focus_license so each log row shows the licensee ("customer")
- * behind the key. LEFT JOIN because unknown keys are logged too (license_id
- * NULL by design).
- */
 class GridCollection extends SearchResult
 {
     /**

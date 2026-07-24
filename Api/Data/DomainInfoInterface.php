@@ -9,14 +9,6 @@ declare(strict_types=1);
 
 namespace Focus\LicenseServer\Api\Data;
 
-/**
- * Informational domain entry included in successful validation responses so
- * client stores can display which domains are registered to the license.
- *
- * DISPLAY ONLY — deliberately outside the signed field set and never used
- * for any licensing decision on the client. The server remains the sole
- * authority on domain enforcement.
- */
 interface DomainInfoInterface
 {
     public const DOMAIN            = 'domain';

@@ -11,10 +11,6 @@ namespace Focus\LicenseServer\Model\ResourceModel;
 
 use Magento\Framework\Model\ResourceModel\Db\AbstractDb;
 
-/**
- * StatusHistory resource model — append-only audit of license state transitions.
- * Maps to focus_license_status_history table.
- */
 class StatusHistory extends AbstractDb
 {
     /**

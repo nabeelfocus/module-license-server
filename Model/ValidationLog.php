@@ -11,9 +11,6 @@ namespace Focus\LicenseServer\Model;
 
 use Magento\Framework\Model\AbstractModel;
 
-/**
- * ValidationLog entity model — rows are created via ValidationLogFactory::create() and saved via Model::save().
- */
 class ValidationLog extends AbstractModel
 {
     /**

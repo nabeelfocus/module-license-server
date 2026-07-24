@@ -12,10 +12,6 @@ namespace Focus\LicenseServer\Model;
 use Focus\LicenseServer\Api\Data\ValidationResultInterface;
 use Magento\Framework\DataObject;
 
-/**
- * Concrete implementation of ValidationResultInterface.
- * Returned by LicenseValidationService for every API call.
- */
 class ValidationResult extends DataObject implements ValidationResultInterface
 {
     /**

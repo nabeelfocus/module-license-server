@@ -12,11 +12,6 @@ namespace Focus\LicenseServer\Model;
 use Focus\LicenseServer\Api\Data\LicenseInterface;
 use Magento\Framework\Model\AbstractModel;
 
-/**
- * License entity model.
- *
- * @method \Focus\LicenseServer\Model\ResourceModel\License getResource()
- */
 class License extends AbstractModel implements LicenseInterface
 {
     /**
