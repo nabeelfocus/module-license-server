@@ -2,11 +2,7 @@
 <routes xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Webapi:etc/webapi.xsd">
 
-    <!--
-        Authentication: the module's own HMAC scheme (per-license secret).
-        All endpoints are anonymous at the Magento layer.
-        /activate is the bootstrap call; /validate, /deactivate, /renew require HMAC headers.
-    -->
+    <!-- Anonymous at the Magento layer — auth is the module's own per-license HMAC scheme, not Magento ACL. -->
 
     <route url="/V1/focus-license/activate" method="POST">
         <service class="Focus\LicenseServer\Api\LicenseValidationInterface" method="activate"/>

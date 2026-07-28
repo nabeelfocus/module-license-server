@@ -2,11 +2,9 @@
 <config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Cron:etc/crontab.xsd">
     <group id="default">
-        <!-- Expire active licenses whose expires_at has passed. Runs at 00:05 UTC daily. -->
         <job name="focus_license_expire" instance="Focus\LicenseServer\Cron\ExpireLicenses" method="execute">
             <schedule>5 0 * * *</schedule>
         </job>
-        <!-- Purge validation logs beyond the retention window. Weekly, Sunday 04:45 UTC. -->
         <job name="focus_license_purge_logs" instance="Focus\LicenseServer\Cron\PurgeValidationLogs" method="execute">
             <schedule>45 4 * * 0</schedule>
         </job>

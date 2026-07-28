@@ -2,11 +2,7 @@
 <schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
         xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
 
-    <!--
-        focus_license — one row per issued license key.
-        One license = one module on one domain (Phase 1).
-        The "plan" column is future-proofed now: only YEARLY is used today.
-    -->
+    <!-- One license = one module on one domain (Phase 1). Only YEARLY plan is used today. -->
     <table name="focus_license" resource="default" engine="innodb" comment="Focus Licenses">
         <column xsi:type="int"      name="license_id"     unsigned="true"  nullable="false" identity="true"  comment="License ID"/>
         <column xsi:type="char"     name="license_key"    length="36"      nullable="false"                  comment="License Key (UUID v4)"/>
@@ -29,7 +25,6 @@
             <column name="license_key"/>
         </constraint>
 
-        <!-- Expiry sweep: WHERE status = 'active' AND expires_at < NOW() -->
         <index referenceId="FOCUS_LICENSE_STATUS_EXPIRES_AT" indexType="btree">
             <column name="status"/>
             <column name="expires_at"/>
@@ -39,9 +34,6 @@
         </index>
     </table>
 
-    <!--
-        focus_license_module — one-to-many relationship of allowed modules for a license.
-    -->
     <table name="focus_license_module" resource="default" engine="innodb" comment="Modules allowed for a license">
         <column xsi:type="int"      name="id"             unsigned="true"  nullable="false" identity="true"  comment="ID"/>
         <column xsi:type="int"      name="license_id"     unsigned="true"  nullable="false"                  comment="License ID"/>
@@ -59,10 +51,7 @@
         </constraint>
     </table>
 
-    <!--
-        focus_license_domain — domains registered to a license.
-        local/staging domains never count toward max_domains.
-    -->
+    <!-- local/staging domains never count toward max_domains. -->
     <table name="focus_license_domain" resource="default" engine="innodb" comment="Domains registered to a license">
         <column xsi:type="int"      name="domain_id"          unsigned="true"  nullable="false" identity="true"    comment="Domain ID"/>
         <column xsi:type="int"      name="license_id"          unsigned="true"  nullable="false"                   comment="License ID"/>
@@ -85,16 +74,13 @@
             <column name="license_id"/>
             <column name="domain_normalized"/>
         </constraint>
-        <!-- Cross-license abuse query: how many licenses share this domain? -->
+        <!-- Supports "how many licenses share this domain" abuse queries. -->
         <index referenceId="FOCUS_LICENSE_DOMAIN_DOMAIN_NORMALIZED" indexType="btree">
             <column name="domain_normalized"/>
         </index>
     </table>
 
-    <!--
-        focus_license_status_history — append-only audit of every status transition.
-        Never hard-delete. Useful for support, audits, and renewal forensics.
-    -->
+    <!-- Append-only, never hard-deleted — support/audit/renewal forensics rely on the full history. -->
     <table name="focus_license_status_history" resource="default" engine="innodb" comment="License status transition audit">
         <column xsi:type="bigint"   name="history_id"    unsigned="true"  nullable="false" identity="true"   comment="History ID"/>
         <column xsi:type="int"      name="license_id"    unsigned="true"  nullable="false"                   comment="License ID"/>
@@ -116,11 +102,7 @@
         </index>
     </table>
 
-    <!--
-        focus_validation_log — every inbound API call logged.
-        Retention: 6 months (purged by weekly cron).
-        No FK on license_id by design — unknown keys get logged too.
-    -->
+    <!-- No FK on license_id by design — an unknown/invalid key still gets logged. Retention: 6 months, weekly cron. -->
     <table name="focus_validation_log" resource="default" engine="innodb" comment="License API request log">
         <column xsi:type="bigint"   name="log_id"              unsigned="true"  nullable="false" identity="true" comment="Log ID"/>
         <column xsi:type="varchar"  name="license_key_prefix"  length="8"       nullable="false" default=""     comment="First 8 chars of submitted key (analysable for unknown keys)"/>
