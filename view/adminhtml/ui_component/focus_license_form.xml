@@ -56,14 +56,12 @@
         </dataProvider>
     </dataSource>
 
-    <!-- License Details fieldset -->
     <fieldset name="license_details">
         <settings>
             <collapsible>false</collapsible>
             <label translate="true">License Details</label>
         </settings>
 
-        <!-- Read-only fields (visible on edit) -->
         <field name="license_id" formElement="input">
             <settings>
                 <dataType>text</dataType>
@@ -81,7 +79,6 @@
             </settings>
         </field>
 
-        <!-- Allowed Modules -->
         <field name="allowed_modules" formElement="multiselect">
             <settings>
                 <dataType>text</dataType>
@@ -97,7 +94,6 @@
             </formElements>
         </field>
 
-        <!-- Module names not installed on this license server (e.g. brand-new modules) -->
         <field name="custom_modules" formElement="textarea">
             <settings>
                 <dataType>text</dataType>
@@ -106,7 +102,6 @@
             </settings>
         </field>
 
-        <!-- Plan -->
         <field name="plan" formElement="select">
             <settings>
                 <dataType>text</dataType>
@@ -124,7 +119,6 @@
             </formElements>
         </field>
 
-        <!-- Expiry -->
         <field name="expires_at" formElement="date">
             <settings>
                 <dataType>text</dataType>
@@ -133,7 +127,6 @@
             </settings>
         </field>
 
-        <!-- Max domains -->
         <field name="max_domains" formElement="input">
             <settings>
                 <dataType>number</dataType>
@@ -147,7 +140,6 @@
         </field>
     </fieldset>
 
-    <!-- Licensee fieldset -->
     <fieldset name="licensee_details">
         <settings>
             <collapsible>true</collapsible>
@@ -177,7 +169,6 @@
         </field>
     </fieldset>
 
-    <!-- Notes fieldset -->
     <fieldset name="notes_fieldset">
         <settings>
             <collapsible>true</collapsible>

@@ -140,10 +140,6 @@ $license = $viewModel->getLicense();
                             'trim',
                             explode(',', (string) ($log['requested_modules'] ?? ''))
                         )));
-                        // Licensed but not reported as installed by the store at this
-                        // check — legitimate if the customer just hasn't installed it
-                        // yet, but also how an admin notices the wrong module was
-                        // added to a licence by mistake.
                         $notInstalled = array_values(array_diff($logModules, $requestedModules));
                     ?>
                     <tr>
